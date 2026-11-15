@@ -16,7 +16,7 @@ export default function Projects() {
 
       {/* Project cards */}
       <div className="space-y-6">
-        {projects.map((p, i) => (
+        {projects.map(p => (
           <Link
             key={p.id}
             to={`/projects/${p.id}`}
@@ -49,7 +49,7 @@ export default function Projects() {
                         <span
                           key={tag}
                           className="text-xs px-2 py-0.5 rounded-full"
-                          style={{ backgroundColor: p.color + '35', color: '#3a5a7a' }}
+                          style={{ backgroundColor: p.color + '22', color: '#dce8ff' }}
                         >
                           {tag}
                         </span>

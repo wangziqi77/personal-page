@@ -1,10 +1,37 @@
-import { useEffect } from 'react'
-import { HashRouter, Routes, Route } from 'react-router-dom'
+import { useEffect, useLayoutEffect } from 'react'
+import { HashRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Nav from './components/Nav'
 import Home from './pages/Home'
 import ProjectDetail from './pages/ProjectDetail'
 import ExploreHobbies from './pages/ExploreHobbies'
 import ExploreWorld from './pages/ExploreWorld'
+import { getSectionTop } from './utils/scroll'
+
+const scrollPositions = new Map()
+
+function RouteScrollManager() {
+  const location = useLocation()
+
+  useLayoutEffect(() => {
+    const html = document.documentElement
+    const previousScrollBehavior = html.style.scrollBehavior
+    html.style.scrollBehavior = 'auto'
+
+    let targetTop = scrollPositions.get(location.key) ?? 0
+    if (location.pathname === '/' && location.state?.scrollTo) {
+      targetTop = getSectionTop(location.state.scrollTo) ?? 0
+    }
+
+    window.scrollTo({ top: targetTop, behavior: 'auto' })
+    html.style.scrollBehavior = previousScrollBehavior
+
+    return () => {
+      scrollPositions.set(location.key, window.scrollY)
+    }
+  }, [location.key, location.pathname, location.state])
+
+  return null
+}
 
 export default function App() {
   useEffect(() => {
@@ -18,7 +45,8 @@ export default function App() {
 
   return (
     <HashRouter>
-      <div className="min-h-screen bg-cream-100 flex flex-col">
+      <RouteScrollManager />
+      <div className="site-shell min-h-screen bg-cream-100 flex flex-col">
         <Nav />
         <main className="flex-1">
           <Routes>

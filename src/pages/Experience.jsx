@@ -21,7 +21,7 @@ export default function Experience() {
         <div className="absolute left-6 top-2 bottom-2 w-px bg-cream-300 hidden md:block" />
 
         <div className="space-y-8">
-          {experiences.map((exp, i) => (
+          {experiences.map(exp => (
             <div key={exp.id} className="relative">
               {/* Dot */}
               <div
@@ -43,7 +43,7 @@ export default function Experience() {
                       <div className="flex items-center gap-2 mb-1">
                         <span
                           className="text-xs px-2 py-0.5 rounded-full font-medium"
-                          style={{ backgroundColor: exp.color + '40', color: '#2c4660' }}
+                          style={{ backgroundColor: exp.color + '22', color: '#dce8ff' }}
                         >
                           {lang === 'zh' ? exp.typeZh : exp.typeEn}
                         </span>
@@ -57,9 +57,11 @@ export default function Experience() {
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-navy-400 text-xs">
-                        📍 {lang === 'zh' ? exp.locationZh : exp.locationEn}
-                      </span>
+                      {(lang === 'zh' ? exp.locationZh : exp.locationEn) && (
+                        <span className="text-navy-400 text-xs">
+                          📍 {lang === 'zh' ? exp.locationZh : exp.locationEn}
+                        </span>
+                      )}
                       <span
                         className={`text-navy-400 transition-transform duration-300 ${expanded === exp.id ? 'rotate-180' : ''}`}
                       >
@@ -69,16 +71,18 @@ export default function Experience() {
                   </div>
 
                   {/* Tags */}
-                  <div className="flex flex-wrap gap-1.5 mt-4">
-                    {(lang === 'zh' ? exp.tagsZh : exp.tagsEn).map(tag => (
-                      <span
-                        key={tag}
-                        className="text-xs px-2 py-0.5 rounded-full bg-cream-200 text-navy-500"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                  {exp.typeEn !== 'Education' && (lang === 'zh' ? exp.tagsZh : exp.tagsEn)?.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mt-4">
+                      {(lang === 'zh' ? exp.tagsZh : exp.tagsEn).map(tag => (
+                        <span
+                          key={tag}
+                          className="text-xs px-2 py-0.5 rounded-full border border-[#7594ff]/35 bg-[#2947ad]/35 text-[#d9e4ff]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </button>
 
                 {/* Expanded bullets */}
@@ -87,8 +91,18 @@ export default function Experience() {
                     <ul className="space-y-3">
                       {(lang === 'zh' ? exp.bulletsZh : exp.bulletsEn).map((b, j) => (
                         <li key={j} className="flex gap-3 text-navy-500 text-sm leading-relaxed">
-                          <span className="mt-1 shrink-0 w-1.5 h-1.5 rounded-full bg-navy-400 mt-2" />
-                          {b}
+                          <span
+                            className="shrink-0 w-1.5 h-1.5 rounded-full mt-2"
+                            style={{
+                              backgroundColor: exp.color,
+                              boxShadow: `0 0 8px color-mix(in srgb, ${exp.color} 48%, transparent)`,
+                            }}
+                          />
+                          <span>
+                            {typeof b === 'string' ? b : (
+                              <><strong className="text-navy-700 font-semibold">{b.title}{lang === 'zh' ? '：' : ': '}</strong>{b.desc}</>
+                            )}
+                          </span>
                         </li>
                       ))}
                     </ul>

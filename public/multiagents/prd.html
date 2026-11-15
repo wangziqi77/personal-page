@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>元启 · 逐风鹿 — 产品需求文档</title>
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --sidebar-bg: #ffffff;
+    --card-bg: #ffffff;
+    --text-primary: #1a1a1a;
+    --text-secondary: #6b7280;
+    --text-muted: #9ca3af;
+    --border: #e5e7eb;
+    --accent: #4f7c5a;
+    --accent-light: #e8f0ea;
+    --accent2: #c17f3a;
+    --accent2-light: #fdf3e7;
+    --red: #c0392b;
+    --red-light: #fdf0ef;
+    --blue: #2563eb;
+    --blue-light: #eff6ff;
+    --purple: #7c3aed;
+    --purple-light: #f5f3ff;
+    --sidebar-w: 240px;
+    --content-max: 860px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── Layout ── */
+  .layout {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 28px 0 40px;
+  }
+  .sidebar-brand {
+    padding: 0 20px 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .sidebar-brand-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .sidebar-brand-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .sidebar-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0 20px 6px;
+  }
+  .sidebar nav a {
+    display: block;
+    padding: 6px 20px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sidebar nav a:hover {
+    color: var(--text-primary);
+    background: var(--bg);
+  }
+  .sidebar nav a.active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: var(--accent-light);
+    font-weight: 500;
+  }
+  .sidebar nav a.sub {
+    padding-left: 32px;
+    font-size: 12px;
+  }
+
+  /* ── Main content ── */
+  .main {
+    flex: 1;
+    min-width: 0;
+    padding: 48px 52px 100px;
+  }
+  .content {
+    max-width: var(--content-max);
+    margin: 0 auto;
+  }
+
+  /* ── Cover ── */
+  .cover {
+    margin-bottom: 64px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cover-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    letter-spacing: 0.04em;
+  }
+  .cover-title {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .cover-subtitle {
+    font-size: 20px;
+    color: var(--text-secondary);
+    margin-bottom: 28px;
+    font-weight: 400;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .cover-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .cover-meta-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+  }
+  .cover-meta-value {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  /* ── Section headings ── */
+  .section {
+    margin-bottom: 56px;
+    scroll-margin-top: 24px;
+  }
+  .section-number {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .section-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--accent-light);
+    letter-spacing: -0.01em;
+  }
+  .subsection-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-body {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+  }
+
+  /* ── Grid ── */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  /* ── Tags / Badges ── */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 12px;
+    letter-spacing: 0.03em;
+  }
+  .badge-green { background: var(--accent-light); color: var(--accent); }
+  .badge-orange { background: var(--accent2-light); color: var(--accent2); }
+  .badge-red { background: var(--red-light); color: var(--red); }
+  .badge-blue { background: var(--blue-light); color: var(--blue); }
+  .badge-purple { background: var(--purple-light); color: var(--purple); }
+
+  /* ── Callout boxes ── */
+  .callout {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    line-height: 1.65;
+  }
+  .callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .callout-green { background: var(--accent-light); border-left: 3px solid var(--accent); }
+  .callout-orange { background: var(--accent2-light); border-left: 3px solid var(--accent2); }
+  .callout-red { background: var(--red-light); border-left: 3px solid var(--red); }
+  .callout-blue { background: var(--blue-light); border-left: 3px solid var(--blue); }
+  .callout-body { color: var(--text-primary); }
+  .callout-body strong { font-weight: 600; }
+
+  /* ── Stat row ── */
+  .stat-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .stat-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    flex: 1;
+    min-width: 140px;
+  }
+  .stat-num {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  /* ── Architecture diagram ── */
+  .arch-wrapper {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .arch-layer {
+    margin-bottom: 12px;
+  }
+  .arch-layer-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .arch-box {
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    border: 1.5px solid;
+  }
+  .arch-box-green { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+  .arch-box-orange { background: var(--accent2-light); border-color: var(--accent2); color: var(--accent2); }
+  .arch-box-red { background: var(--red-light); border-color: var(--red); color: var(--red); }
+  .arch-box-blue { background: var(--blue-light); border-color: var(--blue); color: var(--blue); }
+  .arch-box-purple { background: var(--purple-light); border-color: var(--purple); color: var(--purple); }
+  .arch-arrow {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 18px;
+    margin: 4px 0;
+  }
+  .arch-agents-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+
+  /* ── Agent detail cards ── */
+  .agent-card {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .agent-card-header {
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .agent-card-icon {
+    font-size: 22px;
+  }
+  .agent-card-title {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .agent-card-desc {
+    font-size: 13px;
+    margin-top: 2px;
+    opacity: 0.8;
+  }
+  .agent-card-body {
+    padding: 18px 22px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+  }
+  .agent-sub {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .agent-sub-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .agent-sub-body {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .agent-sub-body ul {
+    padding-left: 14px;
+    margin: 0;
+  }
+  .agent-sub-body li {
+    margin-bottom: 3px;
+  }
+
+  /* ── Table ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-bottom: 14px;
+  }
+  th {
+    background: var(--bg);
+    text-align: left;
+    padding: 10px 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 12px;
+    letter-spacing: 0.03em;
+    border-bottom: 1.5px solid var(--border);
+  }
+  td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-primary);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  /* ── Prose ── */
+  p { margin-bottom: 12px; color: var(--text-secondary); }
+  ul, ol { padding-left: 20px; margin-bottom: 12px; color: var(--text-secondary); }
+  li { margin-bottom: 5px; }
+  strong { color: var(--text-primary); font-weight: 600; }
+
+  /* ── Divider ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 28px 0;
+  }
+
+  /* ── Scrollbar ── */
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { padding: 32px 24px 80px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .arch-agents-grid { grid-template-columns: repeat(2, 1fr); }
+    .agent-card-body { grid-template-columns: 1fr; }
+    .cover-title { font-size: 30px; }
+    .stat-row { gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-name">元启 · 逐风鹿</div>
+      <div class="sidebar-brand-sub">产品需求文档 v1.0</div>
+    </div>
+    <div class="sidebar-label">目录</div>
+    <nav id="toc">
+      <a href="#overview">一、产品概述</a>
+      <a href="#market">二、市场背景与问题</a>
+      <a href="#users">三、目标用户</a>
+      <a href="#features">四、核心功能详述</a>
+      <a class="sub" href="#feat-pet">4.1 魂宠陪伴</a>
+      <a class="sub" href="#feat-diagnosis">4.2 生活化诊断</a>
+      <a class="sub" href="#feat-checkin">4.3 健康打卡</a>
+      <a href="#architecture">五、系统架构</a>
+      <a href="#agents">六、Agent 模块规格</a>
+      <a class="sub" href="#agent-social">6.1 社交陪伴 Agent</a>
+      <a class="sub" href="#agent-tcm">6.2 中医诊断 Agent</a>
+      <a class="sub" href="#agent-edu">6.3 知识科普 Agent</a>
+      <a class="sub" href="#agent-service">6.4 服务推荐 Agent</a>
+      <a class="sub" href="#agent-safety">6.5 安全管控 Agent</a>
+      <a href="#rules">七、规则引擎与触发系统</a>
+      <a href="#support">八、统一支撑层</a>
+      <a href="#techstack">九、技术栈</a>
+      <a href="#challenges">十、技术难点与解决方案</a>
+      <a href="#metrics">十一、成功指标</a>
+      <a href="#risks">十二、风险与限制</a>
+      <a href="#roadmap">十三、未来规划</a>
+    </nav>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main class="main">
+    <div class="content">
+
+      <!-- Cover -->
+      <div class="cover">
+        <div class="cover-tag">🌿 AI 中医陪伴系统</div>
+        <div class="cover-title">元启 · 逐风鹿</div>
+        <div class="cover-subtitle">你的 AI 中医魂宠伴侣 — 产品需求文档</div>
+        <div class="cover-meta">
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">版本</span>
+            <span class="cover-meta-value">v3.0</span>
+          </div>
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">日期</span>
+            <span class="cover-meta-value">2025 年 7 月</span>
+          </div>
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">平台</span>
+            <span class="cover-meta-value">美团生态</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 一、产品概述 -->
+      <section class="section" id="overview">
+        <div class="section-number">Section 01</div>
+        <div class="section-title">产品概述</div>
+
+        <div class="callout callout-green">
+          <span class="callout-icon">🌿</span>
+          <div class="callout-body">
+            <strong>产品定位：</strong>元启·逐风鹿是基于美团生态的 AI 中医魂宠陪伴系统，通过多智能体协作架构，将传统中医养生知识与游戏化情感陪伴相融合，打造有温度、有专业度、有交易闭环的健康管理产品。
+          </div>
+        </div>
+
+        <div class="subsection-title">核心价值主张</div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">🦌 有温度的陪伴</div>
+            <div class="card-body">「逐风鹿」魂宠人设赋予系统情感维度，让健康管理从枯燥任务变为有情感连接的日常互动</div>
+          </div>
+          <div class="card">
+            <div class="card-title">🏥 有专业度的诊断</div>
+            <div class="card-body">基于中医 RAG 知识库与多模态输入（舌面诊）的辨证分析，提供个性化体质调理方案</div>
+          </div>
+          <div class="card">
+            <div class="card-title">🛒 有闭环的服务</div>
+            <div class="card-body">深度嵌入美团生态，将健康建议直接转化为可购买的商品/服务推荐，形成完整交易闭环</div>
+          </div>
+          <div class="card" style="border-color:#c17f3a;border-left:3px solid #c17f3a;">
+            <div class="card-title">📊 有壁垒的数据</div>
+            <div class="card-body">美团平台沉淀的真实生活数据（外卖饮食、买药记录、问诊历史）是其他中医 APP 无法复制的独占上下文，让个性化建议真正基于"真实的你"而非"自述的你"</div>
+          </div>
+        </div>
+
+        <div class="subsection-title">产品名称解析</div>
+        <div class="card">
+          <div class="card-body">
+            <strong>元启</strong>（系统名）— 取意「元气」与「启程」，象征中医养生的根本与新的健康旅程的开端。<br>
+            <strong>逐风鹿</strong>（魂宠名）— 鹿在中医文化中象征长寿与灵气，「逐风」寓意自由、灵动与对健康生活的追逐。
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、市场背景 -->
+      <section class="section" id="market">
+        <div class="section-number">Section 02</div>
+        <div class="section-title">市场背景与问题分析</div>
+
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-num">15.4<span style="font-size:18px">亿</span></div>
+            <div class="stat-label">2023 年全国中医类医疗机构诊疗人次<br><span style="color:var(--text-muted)">国家卫健委数据</span></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">60<span style="font-size:18px">%</span></div>
+            <div class="stat-label">慢病和轻症调理人次占比<br><span style="color:var(--text-muted)">均需长期生活方式干预</span></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" style="color:var(--accent2)">3大</div>
+            <div class="stat-label">传统中医 APP 核心缺陷<br><span style="color:var(--text-muted)">专业性、情感感、交易闭环</span></div>
+          </div>
+        </div>
+
+        <div class="subsection-title">核心痛点</div>
+        <div class="callout callout-red">
+          <span class="callout-icon">🚧</span>
+          <div class="callout-body">
+            <strong>痛点一：中医养生门槛高。</strong>专业术语晦涩，普通用户难以理解辨证逻辑，无法自主调理。
+          </div>
+        </div>
+        <div class="callout callout-orange">
+          <span class="callout-icon">😶</span>
+          <div class="callout-body">
+            <strong>痛点二：传统工具无情感。</strong>现有中医 APP 仅提供单向知识输出，缺乏持续陪伴与情感联结，用户留存极低。
+          </div>
+        </div>
+        <div class="callout callout-blue">
+          <span class="callout-icon">🔗</span>
+          <div class="callout-body">
+            <strong>痛点三：缺乏交易闭环。</strong>健康建议与商品购买链路断裂，内容平台产生的健康意图无法直接转化为消费行为。
+          </div>
+        </div>
+
+        <div class="subsection-title">竞争优势</div>
+        <table>
+          <thead>
+            <tr>
+              <th>维度</th>
+              <th>传统中医 APP</th>
+              <th>通用 AI 助手</th>
+              <th>元启·逐风鹿</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>情感陪伴</td>
+              <td>❌ 无</td>
+              <td>⚡ 有限</td>
+              <td>✅ 魂宠人设，强情感绑定</td>
+            </tr>
+            <tr>
+              <td>中医专业度</td>
+              <td>✅ 强</td>
+              <td>⚡ 有限</td>
+              <td>✅ RAG 知识库 + 多模态诊断</td>
+            </tr>
+            <tr>
+              <td>交易闭环</td>
+              <td>❌ 无</td>
+              <td>❌ 无</td>
+              <td>✅ 美团生态直连</td>
+            </tr>
+            <tr>
+              <td>个性化</td>
+              <td>⚡ 有限</td>
+              <td>⚡ 通用</td>
+              <td>✅ 体质档案 + 动态生活数据</td>
+            </tr>
+            <tr>
+              <td>生态数据壁垒</td>
+              <td>❌ 无</td>
+              <td>❌ 无</td>
+              <td>✅ 美团外卖/买药/问诊数据独占</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="subsection-title">美团生态数据护城河</div>
+        <div class="callout callout-orange">
+          <span class="callout-icon">📊</span>
+          <div class="callout-body">
+            <strong>核心差异化壁垒：</strong>美团平台沉淀的真实行为数据，使元启具备其他中医健康产品无法复制的个性化基础。这些数据反映的是用户的<strong>真实生活习惯</strong>，而非问卷中的自述偏好，是更接近中医「望闻问切」的客观观察。
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">🍱 饮食行为数据</div>
+            <div class="card-body">外卖订单与到店餐饮记录揭示真实饮食规律：油腻/辛辣/冷饮频率、夜宵习惯、饮食时间分布——无需用户主动填写，系统即可识别饮食相关体质风险</div>
+          </div>
+          <div class="card">
+            <div class="card-title">💊 医疗消费数据</div>
+            <div class="card-body">买药品类（止痛药/消化药/感冒药）可推断轻症状态；线上问诊记录补充既往病史；这些数据比用户自述更客观，是中医辨证的重要参考</div>
+          </div>
+          <div class="card">
+            <div class="card-title">🎭 生活消费数据</div>
+            <div class="card-body">娱乐消费时间段可反映作息规律；运动场馆消费记录运动频率；整体消费结构反映生活压力水平——多维度还原用户生活状态</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">🔐 数据授权分级方案</div>
+          <div class="card-body">
+            <strong>L1 — 默认开启（产品基础功能）：</strong>用户主动输入的症状与饮食记录、体质测定结果、打卡数据<br>
+            <strong>L2 — 可选授权（增强个性化）：</strong>外卖消费记录、买药记录（用于体质分析，脱敏处理）<br>
+            <strong>L3 — 显式单独授权（高级功能）：</strong>线上问诊记录、健康检测数据（授权目的明确告知，可随时撤回）<br>
+            <span style="color:var(--text-muted);font-size:13px;margin-top:6px;display:block">所有跨场景数据使用均需符合《个人信息保护法》单独授权要求，用户可在隐私中心可视化管理授权状态</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、目标用户 -->
+      <section class="section" id="users">
+        <div class="section-number">Section 03</div>
+        <div class="section-title">目标用户</div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">🌟 核心用户：健康焦虑的都市年轻人</div>
+            <div class="card-body">
+              年龄 20–35 岁，生活在一二线城市，有亚健康困扰（失眠、疲劳、消化问题），对中医养生感兴趣但缺乏入门渠道；有一定消费能力，愿意为健康付费；对游戏化、情感化产品有高接受度。
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">🌿 次要用户：有慢病调理需求的中年群体</div>
+            <div class="card-body">
+              年龄 35–55 岁，有明确的慢性病或亚健康状态（如高血压、糖尿病前期、颈肩腰腿痛），希望在正规医疗之外获得系统性的日常调理指导；对健康内容信任度高，但对新技术接受度相对较低，需要简洁引导。
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🛒 生态用户：美团平台高频用户</div>
+          <div class="card-body">
+            已在美团有活跃消费记录，消费品类包括外卖、到店餐饮、医疗健康；借助美团生态数据可实现精准推荐，是产品商业化闭环的关键用户群体。
+          </div>
+        </div>
+      </section>
+
+      <!-- 四、核心功能 -->
+      <section class="section" id="features">
+        <div class="section-number">Section 04</div>
+        <div class="section-title">核心功能详述</div>
+
+        <!-- 4.1 魂宠陪伴 -->
+        <div id="feat-pet" class="subsection-title">4.1 魂宠陪伴</div>
+        <div class="callout callout-green">
+          <span class="callout-icon">🦌</span>
+          <div class="callout-body"><strong>设计理念：</strong>将中医体质辨别游戏化，通过魂宠成长机制建立用户长期情感依附，魂宠是健康数据的「情感化镜像」——其状态由用户真实生活数据驱动，使调理目标从枯燥任务变为有情感联结的自发行为。</div>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">体质测定与魂宠匹配</div>
+            <div class="card-body">通过趣味问答辨别用户中医体质类型（阴虚、阳虚、气虚等9种），依据五行与五脏对应关系设计五种魂宠原型（金/木/水/火/土），以体质为基础生成专属「逐风鹿」形态</div>
+          </div>
+          <div class="card">
+            <div class="card-title">生活数据驱动状态</div>
+            <div class="card-body">持续收集饮食、作息、情绪等数据（含美团平台授权数据），驱动魂宠状态动态变化；状态变化触发个性化调理建议，形成「数据→状态→行动→改善」闭环</div>
+          </div>
+          <div class="card">
+            <div class="card-title">AIGC 魂宠内容工作流</div>
+            <div class="card-body">魂宠原型图、各状态形态、装扮组件均通过 AIGC 工作流规模化生成：AI 生成草图 → 设计师精修种子图定稿 → AI 批量生成各状态/装扮变体，大幅降低内容制作成本</div>
+          </div>
+        </div>
+
+        <div class="subsection-title" style="margin-top:20px;">魂宠状态系统</div>
+        <div class="callout callout-orange">
+          <span class="callout-icon">🔥</span>
+          <div class="callout-body"><strong>设计原则：</strong>同一时间最多显示 1–2 个主状态；每个状态均有数据驱动的明确触发条件与 1–3 个具体消除任务；负向状态呈现为「提示感」而非「惩罚感」，恢复门槛刻意设计得低。</div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>状态名</th><th>中医含义</th><th>典型触发条件</th><th>消除任务示例</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>🔥 上火</td>
+              <td>心火/胃火旺盛</td>
+              <td>一周内辛辣/油炸外卖 ≥ 4次，或连续3天睡眠不足6h</td>
+              <td>喝温水打卡连续2天 / 完成"清热食疗"任务</td>
+            </tr>
+            <tr>
+              <td>💧 湿气重</td>
+              <td>脾虚湿盛</td>
+              <td>近7天外卖含甜品/冷饮频率高，且运动记录为0</td>
+              <td>连续3天避免冷饮 / 完成"健脾打卡"</td>
+            </tr>
+            <tr>
+              <td>😴 气虚疲惫</td>
+              <td>气血不足</td>
+              <td>连续5天睡眠质量差，或日屏幕使用时长 &gt; 10h</td>
+              <td>完成"早睡打卡"2天 / 做1次呼吸练习</td>
+            </tr>
+            <tr>
+              <td>🌙 阴虚内热</td>
+              <td>肾阴亏虚</td>
+              <td>凌晨1点后使用屏幕超过3次/周</td>
+              <td>连续2天22:30前放下手机</td>
+            </tr>
+            <tr>
+              <td>🌿 气机郁滞</td>
+              <td>肝气不舒</td>
+              <td>对话中连续出现负面情绪词，且近7天运动记录为0</td>
+              <td>完成1次户外散步打卡 / 魂宠陪伴冥想</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="subsection-title" style="margin-top:20px;">游戏化玩法体系</div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">🎨 魂宠装扮系统</div>
+            <div class="card-body">收集和装备魂宠的各类组件（头饰、外观配色、场景背景），装扮道具通过打卡、挑战赛、节气活动解锁；作为社交货币激励用户分享，形成口碑传播</div>
+          </div>
+          <div class="card">
+            <div class="card-title">✨ 形态进化</div>
+            <div class="card-body">累积健康积分解锁魂宠成长形态（幼年→成年→神兽），每个进化阶段有独特外观与专属称号；保持健康习惯维持进化状态，形成长期留存激励</div>
+          </div>
+          <div class="card">
+            <div class="card-title">🏆 成就与称号</div>
+            <div class="card-body">连续打卡、节气挑战、健康目标达成解锁专属称号（如「冬至温补达人」「百日养生将军」），可展示于个人主页，强化身份认同</div>
+          </div>
+        </div>
+
+        <!-- 4.2 生活化诊断 -->
+        <div id="feat-diagnosis" class="subsection-title">4.2 生活化诊断</div>
+        <div class="callout callout-orange">
+          <span class="callout-icon">🩺</span>
+          <div class="callout-body"><strong>设计理念：</strong>中医慢病/轻症与生活习惯强相关，通过动态分析用户生活化数据，提供每日个性化健康报告，使调理建议真正落地可执行。</div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">多模态输入诊断</div>
+            <div class="card-body">支持文字描述症状、语音输入（ASR）、拍照舌面诊断（CV 图像识别），降低用户描述健康状态的门槛，提升诊断准确度</div>
+          </div>
+          <div class="card">
+            <div class="card-title">每日健康报告</div>
+            <div class="card-body">结合体质档案与当日生活数据，每日生成个性化健康简报，包含当日状态评估、调理建议与需注意事项</div>
+          </div>
+        </div>
+
+        <!-- 4.3 健康打卡 -->
+        <div id="feat-checkin" class="subsection-title">4.3 健康打卡</div>
+        <div class="callout callout-blue">
+          <span class="callout-icon">📋</span>
+          <div class="callout-body"><strong>设计理念：</strong>将宏观健康目标拆解为每日可完成的微任务，结合节气文化推出生活挑战赛，提升仪式感与社区参与度。</div>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">目标拆解</div>
+            <div class="card-body">用户选择健康目标（如「改善睡眠」「调理脾胃」），系统基于体质自动生成每日任务清单并推送提醒</div>
+          </div>
+          <div class="card">
+            <div class="card-title">节气挑战</div>
+            <div class="card-body">结合24节气推出限时养生挑战赛（如冬至「温阳挑战」），增强文化共鸣，促进用户间互动分享</div>
+          </div>
+          <div class="card">
+            <div class="card-title">成就系统</div>
+            <div class="card-body">连续打卡解锁魂宠新形态与专属称号，完成挑战赛可获美团健康类券奖励，形成正向激励循环</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五、系统架构 -->
+      <section class="section" id="architecture">
+        <div class="section-number">Section 05</div>
+        <div class="section-title">系统架构</div>
+
+        <div class="arch-wrapper">
+          <!-- Layer 1 -->
+          <div class="arch-layer">
+            <div class="arch-layer-label">第一层 · 用户交互层</div>
+            <div class="arch-box arch-box-blue">多模态输入 — 文字 / 语音（ASR·TTS）/ 图像（舌面诊）</div>
+          </div>
+          <div class="arch-arrow">↓</div>
+          <!-- Layer 2 -->
+          <div class="arch-layer">
+            <div class="arch-layer-label">第二层 · 意图路由 Hub（核心调度）</div>
+            <div class="arch-box arch-box-orange">意图识别 · 多模态理解 · 查询优化 · 智能调度 · 结果融合</div>
+          </div>
+          <div class="arch-arrow">↓</div>
+          <!-- Layer 3 -->
+          <div class="arch-layer">
+            <div class="arch-layer-label">第三层 · 专业 Agent 群组</div>
+            <div class="arch-agents-grid">
+              <div class="arch-box arch-box-red" style="font-size:12px">🛡️ 安全管控<br>Agent</div>
+              <div class="arch-box arch-box-green" style="font-size:12px">💬 社交陪伴<br>Agent</div>
+              <div class="arch-box arch-box-green" style="font-size:12px">🏥 中医诊断<br>Agent</div>
+              <div class="arch-box arch-box-green" style="font-size:12px">📚 知识科普<br>Agent</div>
+              <div class="arch-box arch-box-green" style="font-size:12px">🛒 服务推荐<br>Agent</div>
+            </div>
+          </div>
+          <div class="arch-arrow">↓</div>
+          <!-- Layer 4 -->
+          <div class="arch-layer">
+            <div class="arch-layer-label">第四层 · 统一支撑层</div>
+            <div class="grid-3" style="margin-bottom:0">
+              <div class="arch-box arch-box-purple" style="font-size:12px">记忆管理<br>用户画像 · 健康档案</div>
+              <div class="arch-box arch-box-purple" style="font-size:12px">专业知识库<br>中医理论 · 服务目录</div>
+              <div class="arch-box arch-box-purple" style="font-size:12px">统一工具层<br>MCP / RPC</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection-title">四层架构说明</div>
+        <table>
+          <thead>
+            <tr><th>层级</th><th>名称</th><th>核心职责</th><th>关键技术</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-blue">L1</span></td>
+              <td>用户交互层</td>
+              <td>接收多模态用户输入，完成格式统一化处理后传递给 Hub</td>
+              <td>ASR · TTS · 计算机视觉（舌面诊）</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-orange">L2</span></td>
+              <td>意图路由 Hub</td>
+              <td>意图识别与分类（社交/健康咨询/知识学习/服务获取/安全预警），动态调度一个或多个 Agent，融合返回结果</td>
+              <td>LLM 路由 · 动态优先级 · 负载均衡</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-green">L3</span></td>
+              <td>专业 Agent 群组</td>
+              <td>五个专业 Agent 各司其职，安全管控 Agent 具有最高优先级，可中断其他 Agent 流程</td>
+              <td>多 Agent 协作框架 · RAG · 专业工具调用</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-purple">L4</span></td>
+              <td>统一支撑层</td>
+              <td>提供记忆存储、知识检索和工具调用的统一基础设施，所有 Agent 共享访问</td>
+              <td>向量数据库 · 关系数据库 · MCP/RPC</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="subsection-title">意图路由 Hub — 调度逻辑</div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">意图分类</div>
+            <div class="card-body">
+              <ul>
+                <li><strong>社交需求</strong> → 社交陪伴 Agent</li>
+                <li><strong>健康咨询</strong> → 中医诊断 Agent</li>
+                <li><strong>知识学习</strong> → 知识科普 Agent</li>
+                <li><strong>服务获取</strong> → 服务推荐 Agent</li>
+                <li><strong>安全预警</strong> → 安全管控 Agent（最高优先）</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">调度策略</div>
+            <div class="card-body">
+              <ul>
+                <li><strong>单 Agent 调度</strong>：意图明确时直接路由</li>
+                <li><strong>多 Agent 并行</strong>：复合意图时并行调用</li>
+                <li><strong>动态优先级</strong>：安全风险自动抢占</li>
+                <li><strong>负载均衡</strong>：按 Agent 负载动态分配</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 六、Agent 模块规格 -->
+      <section class="section" id="agents">
+        <div class="section-number">Section 06</div>
+        <div class="section-title">Agent 模块规格</div>
+
+        <!-- 6.1 社交陪伴 -->
+        <div id="agent-social" class="agent-card" style="border-color:#b5d5b5;">
+          <div class="agent-card-header" style="background:#e8f0ea;">
+            <span class="agent-card-icon">💬</span>
+            <div>
+              <div class="agent-card-title" style="color:#4f7c5a;">社交陪伴 Agent</div>
+              <div class="agent-card-desc" style="color:#5a8c6a;">维护「逐风鹿」人设，提供情感支持与长期陪伴关系</div>
+            </div>
+          </div>
+          <div class="agent-card-body">
+            <div class="agent-sub">
+              <div class="agent-sub-title">上下文构成</div>
+              <div class="agent-sub-body">
+                <ul>
+                  <li>用户历史对话摘要（User Profile Summary）</li>
+                  <li>当前情感状态档案</li>
+                  <li>魂宠人设图谱与性格设定</li>
+                  <li>最近 N 条对话上下文</li>
+                  <li>用户体质类型与当前健康状态</li>
+                </ul>
+              </div>
+            </div>
+            <div class="agent-sub">
+              <div class="agent-sub-title">工具调用</div>
+              <div class="agent-sub-body">
+                <ul>
+                  <li>情感分析工具（用户情绪识别）</li>
+                  <li>人设生成工具（语调 / 措辞风格）</li>
+                  <li>多模态输出工具（文字 / 语音 TTS）</li>
+                  <li>记忆写入工具（更新情感状态档案）</li>
+                </ul>
+              </div>
+            </div>
+            <div class="agent-sub">
+              <div class="agent-sub-title">核心处理机制</div>
+              <div class="agent-sub-body">
+                <ul>
+                  <li>人设一致性维护：所有回复需符合「逐风鹿」性格基准</li>
+                  <li>情感共鸣优先：先回应情绪，再引导健康行为</li>
+                  <li>长期记忆融合：调用历史摘要维持跨会话的连续感</li>
+                  <li>语调自适应：根据用户当前情绪动态调整措辞温度</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6.2 中医诊断 -->
+        <div id="agent-tcm" class="agent-card" style="border-color:#b5c5d5;">
+          <div class="agent-card-header" style="background:#e8eff5;">
+            <span class="agent-card-icon">🏥</span>
+            <div>
+              <div class="agent-card-title" style="color:#3a6080;">中医诊断 Agent</div>
+              <div class="agent-card-desc" style="color:#5a7a8c;">症状分析、舌面诊断、RAG 辨证与个性化调理方案生成</div>
+            </div>
+          </div>
+          <div class="agent-card-body">
+            <div class="agent-sub">
+              <div class="agent-sub-title">上下文构成</div>
+              <div class="agent-sub-body">
+                <ul>
+                  <li>用户健康档案（体质 / 既往调理记录）</li>
+                  <li>本次症状描述（文字 / 语音 / 图像）</li>
+                  <li>历史诊断结论与调理效果反馈</li>
+                  <li>当前季节 / 节气信息</li>
+                </ul>
+              </div>
+            </div>
+            <div class="agent-sub">
+              <div class="agent-sub-title">工具调用</div>
+              <div class="agent-sub-body">
+                <ul>
+                  <li>中医知识 RAG 检索工具</li>
+                  <li>舌面图像分析工具（CV 模型）</li>
+                  <li>症状辨证推理工具</li>
+                  <li>风险评估工具（判断是否需转介正规医疗）</li>
+                  <li>调理方案生成工具</li>
+                </ul>
+              </div>
+            </div>
+            <div class="agent-sub">
+              <div class="agent-sub-title">核心处理机制</div>
+              <div class="agent-sub-body">
+                <ul>
+                  <li>多模态信息融合：综合文字/语音/图像症状信息进行整体辨证</li>
+                  <li>不确定性处理：明确表达置信度，低置信度时引导补充信息</li>
+                  <li>医疗边界控制：严格区分「调理建议」与「医疗诊断」，必要时转介医院</li>
+                  <li>方案个性化：结合体质档案与季节因素给出差异化调理建议</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6.3 知识科普 -->
+        <div id="agent-edu" class="agent-card" style="border-color:#c5b5d5;">
+          <div class="agent-card-header" style="background:#f5f0ff;">
+            <span class="agent-card-icon">📚</span>
+            <div>
+              <div class="agent-card-title" style="color:#6a4a8c;">知识科普 Agent</div>
+              <div class="agent-card-desc" style="color:#7a5a9c;">中医知识通俗化表达，多模态图文内容输出</div>
+            </div>
+          </div>
+          <div class="agent-card-body">
+            <div class="agent-sub">
+              <div class="agent-sub-title">上下文构成</div>
+              <div class="agent-sub-body">
+                <ul>
+                  <li>用户体质类型与知识偏好档案</li>
+                  <li>当前对话的知识查询意图</li>
+                  <li>历史科普内容浏览记录</li>
+                  <li>季节 / 节气相关知识标签</li>
+                </ul>
+              </div>
+            </div>
+            <div class="agent-sub">
+              <div class="agent-sub-title">工具调用</div>
+              <div class="agent-sub-body">
+                <ul>
+                  <li>中医知识库检索工具（RAG）</li>
+                  <li>通俗化表达改写工具</li>
+                  <li>图文内容生成工具（图解 / 示意图）</li>
+                  <li>知识难度适配工具（按用户认知层级调整）</li>
+                </ul>
+              </div>
+            </div>
+            <div class="agent-sub">
+              <div class="agent-sub-title">核心处理机制</div>
+              <div class="agent-sub-body">
+                <ul>
+                  <li>分层表达：先给直觉结论，再展开原理说明</li>
+                  <li>体质关联：将通用知识与用户体质个性化结合</li>
+                  <li>多模态输出：优先使用图文并茂形式提升理解</li>
+                  <li>知识去重：避免向同一用户重复推送相同内容</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6.4 服务推荐 -->
+        <div id="agent-service" class="agent-card" style="border-color:#d5c5a5;">
+          <div class="agent-card-header" style="background:#fdf3e7;">
+            <span class="agent-card-icon">🛒</span>
+            <div>
+              <div class="agent-card-title" style="color:#8c6030;">服务推荐 Agent</div>
+              <div class="agent-card-desc" style="color:#9c7040;">美团生态内商品/服务个性化推荐，健康建议到消费的转化闭环</div>
+            </div>
+          </div>
+          <div class="agent-card-body">
+            <div class="agent-sub">
+              <div class="agent-sub-title">上下文构成</div>
+              <div class="agent-sub-body">
+                <ul>
+                  <li>用户体质与当前健康状态</li>
+                  <li>本次对话的健康诊断结论</li>
+                  <li>美团消费历史与偏好档案</li>
+                  <li>用户地理位置（附近可用服务）</li>
+                  <li>美团服务目录与实时库存</li>
+                </ul>
+              </div>
+            </div>
+            <div class="agent-sub">
+              <div class="agent-sub-title">工具调用</div>
+              <div class="agent-sub-body">
+                <ul>
+                  <li>美团服务目录搜索工具</li>
+                  <li>个性化排序工具（体质适配度 + 用户偏好）</li>
+                  <li>价格 / 评分筛选工具</li>
+                  <li>订单创建跳转工具</li>
+                  <li>推荐理由生成工具</li>
+                </ul>
+              </div>
+            </div>
+            <div class="agent-sub">
+              <div class="agent-sub-title">核心处理机制</div>
+              <div class="agent-sub-body">
+                <ul>
+                  <li>诊断结论驱动：基于中医诊断结论自动触发相关产品推荐</li>
+                  <li>体质适配排序：相同品类按体质匹配度重新排序</li>
+                  <li>推荐理由透明化：每条推荐附带中医养生依据</li>
+                  <li>频率控制：避免过度推荐损伤用户体验</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6.5 安全管控 -->
+        <div id="agent-safety" class="agent-card" style="border-color:#d5a5a5;">
+          <div class="agent-card-header" style="background:#fdf0ef;">
+            <span class="agent-card-icon">🛡️</span>
+            <div>
+              <div class="agent-card-title" style="color:#8c2020;">安全管控 Agent <span class="badge badge-red" style="font-size:11px;margin-left:8px;">最高优先级</span></div>
+              <div class="agent-card-desc" style="color:#9c3030;">实时监控全链路风险，具备强制中断其他 Agent 的最高权限</div>
+            </div>
+          </div>
+          <div class="agent-card-body">
+            <div class="agent-sub">
+              <div class="agent-sub-title">上下文构成</div>
+              <div class="agent-sub-body">
+                <ul>
+                  <li>全量对话上下文（不做截断）</li>
+                  <li>其他 Agent 的中间输出（并行监控）</li>
+                  <li>用户历史风险记录</li>
+                  <li>安全规则库（禁止行为列表）</li>
+                  <li>监管合规要求文档</li>
+                </ul>
+              </div>
+            </div>
+            <div class="agent-sub">
+              <div class="agent-sub-title">工具调用</div>
+              <div class="agent-sub-body">
+                <ul>
+                  <li>内容风险实时检测工具</li>
+                  <li>医疗边界判定工具</li>
+                  <li>Agent 中断控制工具（最高权限）</li>
+                  <li>应急响应触发工具（危机介入）</li>
+                  <li>风险日志记录工具</li>
+                </ul>
+              </div>
+            </div>
+            <div class="agent-sub">
+              <div class="agent-sub-title">核心处理机制</div>
+              <div class="agent-sub-body">
+                <ul>
+                  <li><strong>三级风险分类：</strong>高风险（立即中断）/ 中风险（修正后输出）/ 低风险（记录观察）</li>
+                  <li><strong>边界控制：</strong>严格区分健康咨询与医疗诊断，超出范围即转介</li>
+                  <li><strong>并行监控：</strong>与其他 Agent 同步运行，不增加响应延迟</li>
+                  <li><strong>应急响应：</strong>检测到用户危机信号时主动触发安全流程</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 七、规则引擎与触发系统 -->
+      <section class="section" id="rules">
+        <div class="section-number">Section 07</div>
+        <div class="section-title">规则引擎与触发系统</div>
+
+        <div class="callout callout-blue">
+          <span class="callout-icon">⚙️</span>
+          <div class="callout-body">
+            <strong>设计原则：</strong>并非所有决策都需要经过 Agent。对于条件明确、无需语义理解的场景，规则引擎比 LLM 更快、更可靠、成本更低。规则引擎与 Agent 系统并行运行，各司其职。
+          </div>
+        </div>
+
+        <div class="subsection-title">规则 vs Agent 决策边界</div>
+        <table>
+          <thead>
+            <tr><th>决策类型</th><th>处理方式</th><th>典型场景</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>条件明确、阈值固定</td>
+              <td><span class="badge badge-blue">规则引擎</span></td>
+              <td>凌晨1点使用屏幕 → 熬夜提醒；屏幕时长&gt;10h → 提醒</td>
+            </tr>
+            <tr>
+              <td>多条件组合、无需语义</td>
+              <td><span class="badge badge-blue">规则引擎</span></td>
+              <td>油炸&gt;4次 AND 运动=0 → 湿热状态；节气前后 → 定制推送</td>
+            </tr>
+            <tr>
+              <td>趋势识别、统计模式</td>
+              <td><span class="badge badge-orange">轻量统计模型</span></td>
+              <td>外卖频次从每周2次→6次（趋势变化）→ 饮食提醒</td>
+            </tr>
+            <tr>
+              <td>需要理解语义/情绪</td>
+              <td><span class="badge badge-green">Agent</span></td>
+              <td>用户对话中的情绪识别、症状描述理解、个性化建议生成</td>
+            </tr>
+            <tr>
+              <td>高度个性化、上下文依赖</td>
+              <td><span class="badge badge-green">Agent</span></td>
+              <td>结合体质+历史+当前症状生成调理方案</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="subsection-title">八类触发源</div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">⏰ 时间 / 日历型</div>
+            <div class="card-body">
+              基于绝对时间或相对时间触发：
+              <ul style="margin-top:6px;">
+                <li>凌晨1点后仍在使用屏幕 → 熬夜提醒</li>
+                <li>连续N天未打开 APP → 魂宠主动发起关怀</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">📊 累积阈值型</div>
+            <div class="card-body">
+              单一数据指标超过阈值触发：
+              <ul style="margin-top:6px;">
+                <li>日屏幕使用时长 &gt; 10h → 提醒</li>
+                <li>一周外卖油炸 ≥ 4次 → 湿热状态</li>
+                <li>近7天运动为0 → 气滞提醒</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">🔄 行为序列 / 模式型</div>
+            <div class="card-body">
+              多个行为组合或序列触发：
+              <ul style="margin-top:6px;">
+                <li>连续3天凌晨点外卖 + 高油 + 屏幕&gt;4h → 透支预警</li>
+                <li>购买止痛药 → 3小时后主动关怀对话</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">📈 趋势变化型</div>
+            <div class="card-body">
+              监测数据趋势而非绝对值：
+              <ul style="margin-top:6px;">
+                <li>外卖频次从2次/周→6次/周（连续2周上升）→ 饮食规律提醒</li>
+                <li>睡眠质量连续下降3天 → 升级提示</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">🌿 节气 / 文化日历型</div>
+            <div class="card-body">
+              结合中医节气知识自动触发：
+              <ul style="margin-top:6px;">
+                <li>24节气前后N天 → 推送当季体质调理建议</li>
+                <li>三伏天 → 推荐三伏贴美团到店服务</li>
+                <li>梅雨季 → 推送祛湿内容与食材</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">🔗 跨数据源组合型</div>
+            <div class="card-body">
+              多个数据源条件联合触发（美团特色）：
+              <ul style="margin-top:6px;">
+                <li>下雨天 + 点了外卖 + 体质寒湿 → 推送暖胃食材</li>
+                <li>工作日连续5天外卖 + 周末大量烧烤 → 补偿性饮食识别</li>
+                <li>刚运动完（手环）+ 体质偏虚 → 推送"运动后避免冷饮"提示</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">💬 对话 / 情绪信号型</div>
+            <div class="card-body">
+              基于对话内容的规则触发：
+              <ul style="margin-top:6px;">
+                <li>用户连续表达负面情绪词 → 降低当日任务强度</li>
+                <li>连续2次询问同一症状 → 自动生成健康小报告</li>
+                <li>表达"好累/压力大" → 跳过打卡提醒，改为轻度关怀</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">🔋 状态消除 / 恢复型</div>
+            <div class="card-body">
+              基于魂宠状态变化的响应触发：
+              <ul style="margin-top:6px;">
+                <li>负向状态消除任务完成 → 魂宠恢复正常 + 奖励</li>
+                <li>某状态持续超7天未消除 → 升级提示，推荐线下中医馆</li>
+                <li>连续打卡7天 → 解锁进化 / 装扮</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection-title">规则复杂度分级</div>
+        <table>
+          <thead>
+            <tr><th>级别</th><th>类型</th><th>示例</th><th>处理方式</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-blue">L1</span></td>
+              <td>单条件单动作</td>
+              <td>凌晨1点用手机 → 推送提醒</td>
+              <td>纯规则引擎</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-blue">L2</span></td>
+              <td>多条件 AND/OR</td>
+              <td>油炸≥4次 AND 运动=0 → 湿热状态</td>
+              <td>规则引擎</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-orange">L3</span></td>
+              <td>趋势 / 序列识别</td>
+              <td>外卖频次持续上升 → 饮食提醒</td>
+              <td>轻量统计模型</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-orange">L4</span></td>
+              <td>跨数据源组合</td>
+              <td>天气 + 饮食 + 体质 → 推荐</td>
+              <td>规则引擎 + 简单逻辑</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-green">L5</span></td>
+              <td>需要语义理解</td>
+              <td>对话中情绪识别、症状理解</td>
+              <td>交给 Agent</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="subsection-title">规则输出动作类型</div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">魂宠状态变更</div>
+            <div class="card-body">切换魂宠形态或激活/解除特定健康状态（上火/湿热/气虚等）</div>
+          </div>
+          <div class="card">
+            <div class="card-title">推送通知</div>
+            <div class="card-body">系统级 Push，用户不在 APP 内也可触达；频率控制避免骚扰</div>
+          </div>
+          <div class="card">
+            <div class="card-title">主动发起对话</div>
+            <div class="card-body">魂宠在 APP 内主动开口，由规则触发后移交社交陪伴 Agent 生成具体内容</div>
+          </div>
+          <div class="card">
+            <div class="card-title">解锁 / 奖励</div>
+            <div class="card-body">触发装扮解锁、形态进化、成就称号、美团健康类券等正向激励</div>
+          </div>
+          <div class="card">
+            <div class="card-title">服务推荐触发</div>
+            <div class="card-body">将特定美团服务/商品自动推到首屏（如节气前三伏贴推荐）</div>
+          </div>
+          <div class="card">
+            <div class="card-title">任务动态调整</div>
+            <div class="card-body">根据用户当前状态（情绪低落/完成挑战）动态调整当日打卡任务的难度与数量</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 八、统一支撑层 -->
+      <section class="section" id="support">
+        <div class="section-number">Section 08</div>
+        <div class="section-title">统一支撑层</div>
+
+        <div class="subsection-title">记忆管理体系</div>
+        <table>
+          <thead>
+            <tr><th>记忆类型</th><th>内容</th><th>更新频率</th><th>访问权限</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>用户画像摘要<br><span style="color:var(--text-muted);font-size:12px">User Profile Summary</span></td>
+              <td>体质类型、偏好、沟通风格、长期健康目标</td>
+              <td>每周滚动更新</td>
+              <td>全部 Agent</td>
+            </tr>
+            <tr>
+              <td>深度档案<br><span style="color:var(--text-muted);font-size:12px">Detailed Archives</span></td>
+              <td>完整对话历史、诊断记录、生活数据时序</td>
+              <td>每次会话后更新</td>
+              <td>中医诊断 Agent / 安全 Agent</td>
+            </tr>
+            <tr>
+              <td>健康档案</td>
+              <td>体质报告、调理方案历史、打卡记录、健康指标</td>
+              <td>实时更新</td>
+              <td>诊断 Agent / 推荐 Agent</td>
+            </tr>
+            <tr>
+              <td>情感状态档案</td>
+              <td>当前情绪状态、近期情感趋势、社交互动偏好</td>
+              <td>每次对话后更新</td>
+              <td>社交陪伴 Agent / 安全 Agent</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="subsection-title">专业知识库</div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">中医理论知识库</div>
+            <div class="card-body">疏肝理气、阴阳五行、体质辨识、经络穴位、食疗药膳、节气养生等核心中医知识，以结构化方式存储，支持语义检索（RAG）</div>
+          </div>
+          <div class="card">
+            <div class="card-title">美团服务目录</div>
+            <div class="card-body">健康类商品、到店服务（中医馆、健康餐厅）、外卖健康品类目录，按体质标签建立关联索引，实时同步美团平台数据</div>
+          </div>
+          <div class="card">
+            <div class="card-title">人设图谱</div>
+            <div class="card-body">「逐风鹿」性格设定、表达风格、禁用话术、情感反应规则等，确保社交陪伴 Agent 人设一致性</div>
+          </div>
+          <div class="card">
+            <div class="card-title">安全规则库</div>
+            <div class="card-body">医疗边界判定规则、高风险内容列表、监管合规要求、应急响应流程，安全 Agent 的核心决策依据</div>
+          </div>
+        </div>
+
+        <div class="subsection-title">统一工具层（MCP / RPC）</div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">专业工具</div>
+            <div class="card-body">中医 RAG 检索、舌面图像分析（CV）、症状辨证推理、调理方案生成、健康数据分析</div>
+          </div>
+          <div class="card">
+            <div class="card-title">安全工具</div>
+            <div class="card-body">内容风险检测、医疗边界判定、Agent 中断控制、应急响应触发、合规审计日志</div>
+          </div>
+          <div class="card">
+            <div class="card-title">交互工具</div>
+            <div class="card-body">ASR 语音识别、TTS 语音合成、多模态内容渲染、魂宠状态更新、打卡提醒推送</div>
+          </div>
+          <div class="card">
+            <div class="card-title">服务工具</div>
+            <div class="card-body">美团服务目录查询、个性化排序、实时库存查询、订单创建跳转、消费历史读取</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 九、技术栈 -->
+      <section class="section" id="techstack">
+        <div class="section-number">Section 09</div>
+        <div class="section-title">技术栈</div>
+
+        <table>
+          <thead>
+            <tr><th>层级</th><th>技术选型</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>前端</td>
+              <td>React + Serverless</td>
+              <td>轻量化部署，快速迭代，与美团小程序生态对接</td>
+            </tr>
+            <tr>
+              <td>后端</td>
+              <td>Node.js + Serverless</td>
+              <td>事件驱动架构，按需扩容，降低固定成本</td>
+            </tr>
+            <tr>
+              <td>AI 框架</td>
+              <td>大语言模型 多 Agent 协作框架</td>
+              <td>基于主流 LLM（如 Claude / GPT-4o）构建多 Agent 协同调度</td>
+            </tr>
+            <tr>
+              <td>多模态</td>
+              <td>ASR + TTS + CV</td>
+              <td>语音识别/合成处理对话，计算机视觉处理舌面诊图像</td>
+            </tr>
+            <tr>
+              <td>知识管理</td>
+              <td>向量数据库 + 关系数据库</td>
+              <td>向量库支持语义检索（RAG），关系库存储结构化健康档案</td>
+            </tr>
+            <tr>
+              <td>服务通信</td>
+              <td>MCP（Model Context Protocol）</td>
+              <td>标准化 Agent 间及 Agent 与工具间的通信协议</td>
+            </tr>
+            <tr>
+              <td>负载均衡</td>
+              <td>智能 Agent 调度</td>
+              <td>动态优先级调度，按 Agent 负载实时分配任务</td>
+            </tr>
+            <tr>
+              <td>规则引擎</td>
+              <td>事件驱动规则配置系统</td>
+              <td>独立于 Agent 系统的规则管理层，支持条件配置化、优先级排序、冲突处理，避免规则散落在业务代码中</td>
+            </tr>
+            <tr>
+              <td>AIGC 内容工作流</td>
+              <td>图像生成模型 + 设计工作流</td>
+              <td>魂宠原型图生成、多状态形态批量生成、装扮组件制作；种子图由设计师定稿，AI 负责变体规模化生产</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 十、技术难点 -->
+      <section class="section" id="challenges">
+        <div class="section-number">Section 10</div>
+        <div class="section-title">技术难点与解决方案</div>
+
+        <div class="card">
+          <div class="card-title">🔗 难点一：多 Agent 协作一致性</div>
+          <div class="card-body">
+            <p><strong>问题：</strong>多个 Agent 并行输出时，可能产生语义矛盾或人设不一致的情况（如安全 Agent 截断了社交陪伴 Agent 的温柔回复）。</p>
+            <strong>解决方案：</strong>
+            <ul>
+              <li><strong>安全优先原则</strong>：安全 Agent 具有绝对否决权，其他 Agent 输出在安全审核通过后才能下发</li>
+              <li><strong>权重融合机制</strong>：多 Agent 输出时通过加权评分确定最终呈现策略</li>
+              <li><strong>语义协调算法</strong>：检测并消除不同 Agent 输出中的语义矛盾</li>
+              <li><strong>用户偏好适配</strong>：基于用户历史反馈动态调整各 Agent 输出权重</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🏥 难点二：中医知识的复杂性处理</div>
+          <div class="card-body">
+            <p><strong>问题：</strong>中医理论体系复杂（阴阳五行、辨证论治），同一症状在不同体质下有不同的调理方案，且存在大量不确定性和个体差异。</p>
+            <strong>解决方案：</strong>
+            <ul>
+              <li><strong>混合知识表示</strong>：结构化规则（禁忌/适宜）+ 向量化语义（模糊查询）双层存储</li>
+              <li><strong>多层次推理</strong>：症状辨证 → 体质匹配 → 季节调适 → 个体化方案的逐层细化</li>
+              <li><strong>不确定性处理</strong>：低置信度时明确告知用户并建议线下就医</li>
+              <li><strong>专家知识融合</strong>：与中医专家合作构建高质量知识库，定期审核 AI 输出质量</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📊 难点三：用户数据分类与隐私处理</div>
+          <div class="card-body">
+            <p><strong>问题：</strong>系统需要处理大量敏感健康数据（体质、症状、就医记录），需要在个性化与隐私保护之间取得平衡。</p>
+            <strong>解决方案：</strong>
+            <ul>
+              <li><strong>数据分级处理</strong>：明确区分匿名统计数据、脱敏画像数据与原始敏感数据的访问权限</li>
+              <li><strong>最小化原则</strong>：各 Agent 仅获取完成当前任务所需的最小数据集</li>
+              <li><strong>本地处理优先</strong>：敏感健康数据在设备端处理，仅传输脱敏特征值</li>
+              <li><strong>用户知情同意</strong>：清晰告知各类数据使用目的，支持用户选择性授权</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 十一、成功指标 -->
+      <section class="section" id="metrics">
+        <div class="section-number">Section 11</div>
+        <div class="section-title">成功指标</div>
+
+        <div class="callout callout-green">
+          <span class="callout-icon">⭐</span>
+          <div class="callout-body">
+            <strong>北极星指标：会话内下单转化率 ≥ 15%</strong><br>
+            反映产品最核心的价值：健康建议到消费行为的转化能力，也是美团生态商业闭环的关键验证。
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th>指标类别</th><th>具体指标</th><th>目标值</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="2">核心业务</td>
+              <td>会话内下单转化率</td>
+              <td>≥ 15%</td>
+              <td>北极星指标</td>
+            </tr>
+            <tr>
+              <td>7日魂宠互动留存率</td>
+              <td>≥ 60%</td>
+              <td>验证情感陪伴粘性</td>
+            </tr>
+            <tr>
+              <td rowspan="2">专业质量</td>
+              <td>中医诊断准确率</td>
+              <td>≥ 80%（专家评估）</td>
+              <td>由中医专家抽检评分</td>
+            </tr>
+            <tr>
+              <td>舌面诊图像识别率</td>
+              <td>≥ 85%</td>
+              <td>有效图像识别成功比例</td>
+            </tr>
+            <tr>
+              <td rowspan="2">系统性能</td>
+              <td>平均响应延迟</td>
+              <td>≤ 2s（P95）</td>
+              <td>多 Agent 并行调度后总延迟</td>
+            </tr>
+            <tr>
+              <td>安全拦截准确率</td>
+              <td>≥ 99%</td>
+              <td>高风险内容拦截 + 低误判</td>
+            </tr>
+            <tr>
+              <td>用户满意度</td>
+              <td>对话正向反馈率</td>
+              <td>≥ 75%</td>
+              <td>用户主动点赞 / 无不满意反馈</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 十二、风险与限制 -->
+      <section class="section" id="risks">
+        <div class="section-number">Section 12</div>
+        <div class="section-title">风险与限制</div>
+
+        <div class="callout callout-red">
+          <span class="callout-icon">⚠️</span>
+          <div class="callout-body">
+            <strong>医疗合规风险（高）：</strong>AI 中医建议不能替代执业医师诊断。系统必须在所有诊断输出中明确标注「仅供参考，建议咨询专业中医师」，并在检测到急性症状时立即引导就医。
+          </div>
+        </div>
+
+        <div class="callout callout-orange">
+          <span class="callout-icon">📋</span>
+          <div class="callout-body">
+            <strong>监管合规风险（高）：</strong>健康类 AI 应用受《互联网诊疗管理办法》约束，需明确产品定性为「健康管理工具」而非「医疗诊断系统」，提前进行法律审查与监管沟通。
+          </div>
+        </div>
+
+        <div class="callout callout-orange">
+          <span class="callout-icon">🔒</span>
+          <div class="callout-body">
+            <strong>数据隐私风险（中）：</strong>健康数据属敏感个人信息，受《个人信息保护法》严格约束。需通过数据分级、最小化采集和用户知情同意机制降低合规风险。
+          </div>
+        </div>
+
+        <div class="callout callout-blue">
+          <span class="callout-icon">🏥</span>
+          <div class="callout-body">
+            <strong>中医知识质量风险（中）：</strong>LLM 可能产生中医「幻觉」内容。解决方案：构建经专家审核的高质量知识库，对 AI 输出进行 RAG 溯源验证，定期人工抽检。
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">当前版本限制</div>
+          <div class="card-body">
+            <ul>
+              <li>舌面诊断依赖图像质量，光线不足 / 模糊图像将降低诊断准确率</li>
+              <li>系统建议基于体质和生活方式，不能替代基于实验室检查的医疗诊断</li>
+              <li>美团服务推荐受地理位置和平台覆盖范围限制，三四线城市可选项较少</li>
+              <li>魂宠人设在极端情绪场景（如用户处于心理危机）下可能不适用，需快速切换应急模式</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 十三、未来规划 -->
+      <section class="section" id="roadmap">
+        <div class="section-number">Section 13</div>
+        <div class="section-title">未来规划</div>
+
+        <div class="callout callout-green">
+          <span class="callout-icon">🗺️</span>
+          <div class="callout-body">
+            以下能力不纳入当前版本范围，作为产品中长期演进方向，优先级根据用户反馈与市场验证动态调整。
+          </div>
+        </div>
+
+        <div class="subsection-title">Phase 2 — 硬件数据接入</div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">⌚ 运动手环 / 智能手表</div>
+            <div class="card-body">
+              接入主流健康手环数据（心率、睡眠分期、步数、血氧），补全现有行为数据中缺失的身体客观指标。典型规则：
+              <ul style="margin-top:6px;">
+                <li>心率异常升高 → 静默记录，下次打开时主动询问</li>
+                <li>深睡时长连续3天低于1h → 升级睡眠调理建议</li>
+                <li>当日步数已达标 → 降低运动类打卡要求</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">🔬 中医智能硬件（四诊仪）</div>
+            <div class="card-body">
+              接入市面上的 AI 中医四诊仪设备（脉诊、舌诊、面诊一体），获取更客观的体质数据，减少对用户自述和摄像头图像质量的依赖。<br>
+              <span style="color:var(--text-muted);font-size:12px;margin-top:4px;display:block">注：四诊仪当前用户渗透率极低，适合作为高净值用户的增值服务，不作为核心功能。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection-title">Phase 2 — 社区与社交功能</div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">👥 魂宠广场</div>
+            <div class="card-body">用户可展示魂宠形态与装扮，形成社区浏览与互动场景，魂宠作为社交货币驱动自发传播</div>
+          </div>
+          <div class="card">
+            <div class="card-title">🏃 好友挑战</div>
+            <div class="card-body">支持邀请好友参与节气挑战赛，好友间健康数据可选择性互晒，引入社交竞争驱动留存</div>
+          </div>
+          <div class="card">
+            <div class="card-title">📝 健康日记</div>
+            <div class="card-body">用户可发布图文健康日记，系统自动关联体质标签与调理进展，UGC 内容丰富产品生态</div>
+          </div>
+        </div>
+
+        <div class="subsection-title">Phase 3 — 生态扩展</div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">🏥 线上中医医生连接</div>
+            <div class="card-body">将 AI 诊断结论作为预问诊材料，支持一键预约美团平台上的线上中医问诊，形成"AI 初筛 → 医生深诊"的分级健康管理链路</div>
+          </div>
+          <div class="card">
+            <div class="card-title">🌏 企业健康管理</div>
+            <div class="card-body">面向企业推出团体健康管理版本，提供员工体质报告、群体健康趋势分析，接入企业福利体系（美团企业版）</div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider">
+      <p style="text-align:center;color:var(--text-muted);font-size:13px;padding:20px 0 40px;">
+        元启·逐风鹿 · 产品需求文档 v3.0 · 2025年7月
+      </p>
+
+    </div>
+  </main>
+</div>
+
+<script>
+  // Sidebar active link on scroll
+  const sections = document.querySelectorAll('section[id], .section[id]')
+  const links = document.querySelectorAll('#toc a')
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(a => a.classList.remove('active'))
+        const active = document.querySelector(`#toc a[href="#${entry.target.id}"]`)
+        if (active) {
+          active.classList.add('active')
+          active.scrollIntoView({ block: 'nearest' })
+        }
+      }
+    })
+  }, { rootMargin: '-20% 0px -70% 0px' })
+
+  sections.forEach(s => obs.observe(s))
+
+  // Smooth scroll
+  document.querySelectorAll('#toc a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault()
+      const target = document.querySelector(a.getAttribute('href'))
+      if (target) target.scrollIntoView({ behavior: 'smooth' })
+    })
+  })
+</script>
+</body>
+</html>

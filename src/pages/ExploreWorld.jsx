@@ -41,8 +41,8 @@ export default function ExploreWorld() {
           {visitedCountries.map(c => (
             <div
               key={c.iso3}
-              className="flex gap-4 p-4 rounded-xl border border-cream-300 bg-cream-50
-                         hover:border-navy-400/30 hover:shadow-sm transition-all duration-300"
+              className="mission-card flex gap-4 p-4 rounded-xl border border-cream-300 bg-cream-50
+                         transition-all duration-300"
             >
               <div className="w-1 rounded-full flex-shrink-0" style={{ backgroundColor: c.color }} />
               <div>

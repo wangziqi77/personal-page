@@ -1,16 +1,110 @@
 export const experiences = [
   {
+    id: 'bytedance-tiktok',
+    period: '2026.07 — 2026.10',
+    orgZh: '字节跳动 · TikTok',
+    orgEn: 'ByteDance · TikTok',
+    roleZh: 'AI 产品经理',
+    roleEn: 'AI Product Manager',
+    locationZh: '',
+    locationEn: '',
+    typeZh: '实习',
+    typeEn: 'Internship',
+    color: '#72A7FF',
+    bulletsZh: [
+      {
+        title: '项目与上线',
+        desc: '独立负责 TikTok 搜索相关性审核 Agent 的架构与核心实现，先评估算法生成 Query 的文本质量，再判断其与视频的相关性；推动五个市场全量上线，支持低质量、无关及弱相关 Query 下架。同视频 A/B 实验中，强相关 Query 相比弱相关 Query 的 CTR 高 21.3%、搜索后观看时长高 8.5%。',
+      },
+      {
+        title: 'Agentic Workflow',
+        desc: '设计“文本质量筛选—多模态相关性判断”两级链路，先拦截低质量 Query，再结合视频、图片、音频与文本理解内容，通过受控 Web Search 和多语种 RAG 核验长尾实体及地区表达；输出结构化标签、判断证据与运行记录，支持复核和定位。',
+      },
+      {
+        title: '评测与迭代',
+        desc: '以强相关 Query Precision 为核心指标，开展模型选型与离线对照实验，统筹 Human RCA 和人工基准核验，并设计搭建覆盖错误聚类、最小 Prompt 修改、独立 Critic 与回归验证的 Auto RCA Loop。项目持续迭代期间，强相关判定 Precision 从 79.18% 提升至 87.28%，高质量 Query 判定 Precision 从 73.8% 提升至 93.5%。',
+      },
+      {
+        title: '协作平台建设',
+        desc: '针对 reviewer 跨系统切换、自由文本反馈难以汇总的问题，主导搭建统一 Human RCA 平台，负责前端信息架构与交互实现，并协同后端完成数据接入。整合三套系统中的视频、人工标签、模型输出与证据，设计两层共 15 个 RCA codes，将反馈结构化，使 RCA 周期从约一周缩短至三到四天。',
+      },
+    ],
+    bulletsEn: [
+      {
+        title: 'Project & Launch',
+        desc: 'Independently owned the architecture and core implementation of TikTok’s search relevance review Agent, first assessing the text quality of algorithm-generated queries and then their relevance to the video. Drove full launch across five markets and enabled low-quality, irrelevant, and weakly relevant queries to be removed. In same-video A/B experiments, strongly relevant queries achieved 21.3% higher CTR and 8.5% higher post-search watch time than weakly relevant queries.',
+      },
+      {
+        title: 'Agentic Workflow',
+        desc: 'Designed a two-stage pipeline covering text-quality screening and multimodal relevance assessment. Low-quality queries are filtered first; video, image, audio, and text understanding then evaluates relevance, while controlled Web Search and multilingual RAG verify long-tail entities and regional expressions. Structured labels, evidence, and run records support review and issue diagnosis.',
+      },
+      {
+        title: 'Evaluation & Iteration',
+        desc: 'Used strong-relevance Query Precision as the primary metric, led model selection and offline controlled experiments, and coordinated Human RCA and Ground Truth review. Designed an Auto RCA Loop covering error clustering, minimal Prompt patches, independent Critic review, and regression validation. Strong-relevance Precision improved from 79.18% to 87.28%, while high-quality Query Precision increased from 73.8% to 93.5%.',
+      },
+      {
+        title: 'Collaboration Platform',
+        desc: 'Led the development of a unified Human RCA platform to address cross-system reviewer workflows and unstructured feedback, owning frontend information architecture and interaction implementation while partnering with backend engineers on data integration. Consolidated video, human labels, model outputs, and evidence from three systems and designed a two-level taxonomy of 15 RCA codes, shortening the RCA cycle from about one week to three to four days.',
+      },
+    ],
+    tagsZh: ['Agentic Workflow', '多模态理解', 'Human RCA', 'Auto RCA', '多语种 RAG', '评测体系'],
+    tagsEn: ['Agentic Workflow', 'Multimodal', 'Human RCA', 'Auto RCA', 'Multilingual RAG', 'Evaluation'],
+  },
+  {
+    id: 'lalamove',
+    period: '2026.04 — 2026.06',
+    orgZh: '货拉拉',
+    orgEn: 'Lalamove',
+    roleZh: 'AI 策略产品经理',
+    roleEn: 'AI Strategy Product Manager',
+    locationZh: '',
+    locationEn: '',
+    typeZh: '实习',
+    typeEn: 'Internship',
+    color: '#9A91FF',
+    bulletsZh: [
+      {
+        title: '项目描述',
+        desc: '货拉拉 AI 外呼系统在司机拒绝原价接单后自动触发二轮议价对话，团队此前缺乏量化评估手段，无法判断 AI 议价的真实效果与话术瓶颈；主导搭建评测体系、完成万级通话数据的自动标注与分析，并基于人工调度录音反推 AI 议价场景策略。',
+      },
+      {
+        title: '评测体系构建',
+        desc: '设计四层评测框架：第一层识别议价流程是否触发，第二层判定议价结果，第三层量化加价理由获取率并区分不同来源，第四层对未获取理由的对话做失败归因分类；识别并拆分多类边界 case，确保核心指标口径准确。',
+      },
+      {
+        title: 'AI Agent 议价策略设计',
+        desc: '深度分析人工调度员真实议价录音，提炼出“假设确认 + 给区间”的核心话术逻辑，以及“先判断议价空间再投入话术资源”的前置筛选策略；基于录音洞察与数据分析，参与定义 AI 议价全套场景体系，包括引导报价、压价、拒单、挽留、收尾、接单 6 大场景，明确每个场景的进入退出条件与核心目标，并落地为可供话术团队直接使用的策略 SOP 文档。上线后有效理由获取率由 33.3% 提升至 48%，AI 话术重复率由 40% 降至 18%。',
+      },
+    ],
+    bulletsEn: [
+      {
+        title: 'Project Overview',
+        desc: 'Lalamove’s AI outbound-call system automatically initiated a second-round negotiation after drivers rejected the original offer. With no prior quantitative evaluation, the team could not assess negotiation effectiveness or identify dialogue bottlenecks. Led the evaluation system design, automated labeling and analysis of more than 10,000 calls, and derived AI negotiation strategies from human dispatcher recordings.',
+      },
+      {
+        title: 'Evaluation Framework',
+        desc: 'Designed a four-layer framework: identify whether negotiation was triggered, determine the negotiation outcome, quantify the rate and source of surcharge reasons, and classify root causes when no reason was obtained. Identified and separated multiple boundary cases to ensure accurate definitions for core metrics.',
+      },
+      {
+        title: 'AI Agent Negotiation Strategy',
+        desc: 'Analyzed real dispatcher negotiation recordings and distilled two core strategies: “confirm an assumption + provide a range” and “assess negotiation headroom before investing dialogue resources.” Helped define six AI negotiation scenarios—quote elicitation, price negotiation, rejection, retention, closing, and order acceptance—with clear entry and exit conditions and objectives, then translated them into an actionable strategy SOP. After launch, valid-reason acquisition rose from 33.3% to 48%, while repetitive AI dialogue fell from 40% to 18%.',
+      },
+    ],
+    tagsZh: ['AI 外呼', '对话策略', '自动化评测', '数据标注', 'Agent 策略', '策略 SOP'],
+    tagsEn: ['AI Outbound Calls', 'Dialogue Strategy', 'Automated Evaluation', 'Data Labeling', 'Agent Strategy', 'Strategy SOP'],
+  },
+  {
     id: 'meituan',
     period: '2025.06 — 2025.10',
     orgZh: '美团',
     orgEn: 'Meituan',
     roleZh: 'AI 产品经理实习生 · 医药健康事业部',
     roleEn: 'AI Product Manager Intern · Healthcare Business Unit',
-    locationZh: '上海',
-    locationEn: 'Shanghai',
+    locationZh: '',
+    locationEn: '',
     typeZh: '实习',
     typeEn: 'Internship',
-    color: '#A8C5DA',
+    color: '#63CBEA',
     bulletsZh: [
       '洞察美团医药健康业务诊前场景结构性空白，主导从 0 到 1 构建 AI 中医舌面诊系统，打通体质辨识→买药/问诊交易闭环，全量上线后实现 18% 下单转化率，较传统入口提升 60% 以上',
       '设计七阶段 Agentic Workflow（图片校验→特征提取→RAG 召回→体质诊断→报告生成→风控→商品推荐），视觉理解与推理显式解耦；利用 AI Coding 完成前端 0-1 搭建，跨后端、运营完成接口对接与埋点指标对齐',
@@ -33,11 +127,11 @@ export const experiences = [
     orgEn: 'CITIC Securities Zhejiang Branch',
     roleZh: '经营分析实习生',
     roleEn: 'Business Analysis Intern',
-    locationZh: '杭州',
-    locationEn: 'Hangzhou',
+    locationZh: '',
+    locationEn: '',
     typeZh: '实习',
     typeEn: 'Internship',
-    color: '#C9C0D3',
+    color: '#A79CF4',
     bulletsZh: [
       '负责公司已有投资组合的经营分析，熟练使用 Excel、SQLite 分析公募基金、IPO、权益类、固收类和量化类产品数据，建立自动化日报模板提升分析效率，实习期共制作 51 份日报、8 份周报及 3 份月报，覆盖营收趋势、产品表现等关键指标，为管理层提供数据支持',
       '协助完成 10+ 家上市公司的财务及行业数据收集与分析，通过桌面研究及数据工具（Wind、同花顺）整合多维度数据，识别潜在投资机会，优化尽职调查流程并大幅提高团队分析效率',
@@ -60,7 +154,7 @@ export const experiences = [
     locationEn: 'Shenzhen',
     typeZh: '教育',
     typeEn: 'Education',
-    color: '#B5D5C5',
+    color: '#65D4C4',
     bulletsZh: [
       'GPA 3.75/4.0，学院前 10%，专业第四',
       '竞赛奖项：2025 欧莱雅商赛全国 TOP50；2025 北大汇丰-剑桥佳治全球创新创业大赛深圳站第二名（唯一学生团队）',
@@ -87,7 +181,7 @@ export const experiences = [
     locationEn: 'Copenhagen / Vancouver',
     typeZh: '教育',
     typeEn: 'Education',
-    color: '#F5E6C8',
+    color: '#9BC7FF',
     bulletsZh: ['修读商业场景中的 AI 应用、数据分析与决策制定、数据可视化与商业分析、信息系统管理等高阶课程',
       '凭借在丹麦与加拿大的长期实地生活经验，深入洞察欧洲与北美市场需求差异，具备极佳的跨文化沟通能力',
     ],

@@ -69,14 +69,14 @@ export default function WorldMap() {
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-3 h-3 rounded-full bg-[#dde6dd]" />
+          <div className="w-3 h-3 rounded-full bg-[#17243a]" />
           <span className="text-navy-400 text-sm">{lang === 'zh' ? '未到访' : 'Not visited'}</span>
         </div>
       </div>
 
       <div className="rounded-2xl overflow-hidden border border-cream-300">
         <svg ref={svgRef} width={dims.w} height={dims.h} className="block">
-          <rect width={dims.w} height={dims.h} fill="#e8eff5" />
+          <rect width={dims.w} height={dims.h} fill="#07101f" />
           {countries.map((f, i) => {
             const visited = getVisited(f)
             const d = pathGen(f)
@@ -84,8 +84,8 @@ export default function WorldMap() {
             return (
               <path
                 key={i} d={d}
-                fill={visited ? visited.color : '#dde8de'}
-                stroke="#fff" strokeWidth={0.4}
+                fill={visited ? visited.color : '#17243a'}
+                stroke="#2b3b56" strokeWidth={0.4}
                 className={visited ? 'cursor-pointer' : ''}
                 style={{ filter: tooltip && visited && tooltip.data.iso3 === visited.iso3 ? 'brightness(1.1)' : 'none' }}
                 onMouseMove={visited ? e => onMove(e, f) : undefined}
@@ -117,7 +117,7 @@ function MapTooltip({ data, x, y, lang, mapW, mapH }) {
 
   return (
     <div
-      className="absolute z-20 bg-white rounded-xl shadow-xl border border-cream-300 overflow-hidden"
+      className="mission-panel absolute z-20 bg-cream-50 rounded-xl shadow-xl border border-cream-300 overflow-hidden"
       style={{
         pointerEvents: 'none',
         maxWidth: 260,

@@ -72,8 +72,8 @@ export default function ExploreHobbies() {
         {hobbies.map((h, i) => (
           <div
             key={i}
-            className="group rounded-2xl border border-cream-300 bg-cream-50
-                       hover:border-navy-400/30 hover:shadow-md hover:-translate-y-1
+            className="mission-card group rounded-xl border border-cream-300 bg-cream-50
+                       hover:-translate-y-1
                        transition-all duration-300 overflow-hidden"
           >
             <div className="h-2 w-full" style={{ backgroundColor: h.color }} />

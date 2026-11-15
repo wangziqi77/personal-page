@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import ProjectDetail from './pages/ProjectDetail'
 import ExploreHobbies from './pages/ExploreHobbies'
 import ExploreWorld from './pages/ExploreWorld'
+import AISharing from './pages/AISharing'
 import { getSectionTop } from './utils/scroll'
 
 const scrollPositions = new Map()
@@ -33,6 +34,26 @@ function RouteScrollManager() {
   return null
 }
 
+function AppShell() {
+  const location = useLocation()
+  const isSharingPage = location.pathname === '/ai-career'
+
+  return (
+    <div className="site-shell min-h-screen bg-cream-100 flex flex-col">
+      {!isSharingPage && <Nav />}
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects/:id" element={<ProjectDetail />} />
+          <Route path="/explore/hobbies" element={<ExploreHobbies />} />
+          <Route path="/explore/world" element={<ExploreWorld />} />
+          <Route path="/ai-career" element={<AISharing />} />
+        </Routes>
+      </main>
+    </div>
+  )
+}
+
 export default function App() {
   useEffect(() => {
     const base = import.meta.env.BASE_URL
@@ -46,17 +67,7 @@ export default function App() {
   return (
     <HashRouter>
       <RouteScrollManager />
-      <div className="site-shell min-h-screen bg-cream-100 flex flex-col">
-        <Nav />
-        <main className="flex-1">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/projects/:id" element={<ProjectDetail />} />
-            <Route path="/explore/hobbies" element={<ExploreHobbies />} />
-            <Route path="/explore/world" element={<ExploreWorld />} />
-          </Routes>
-        </main>
-      </div>
+      <AppShell />
     </HashRouter>
   )
 }

@@ -122,6 +122,15 @@
 
 .playbook-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }.playbook-grid article { min-height: 300px; padding: 1.6rem; border: 1px solid var(--line); border-radius: 16px; background: rgba(16, 33, 101, .68); }.playbook-grid article > span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #5e81df; color: var(--acid); font: 700 .75rem/1 ui-monospace, monospace; }.playbook-grid h3 { margin: 3.5rem 0 .8rem; font-size: 1.25rem; }.playbook-grid p { color: var(--muted); font-size: .82rem; line-height: 1.8; }
 .share-site-link { display: inline-flex; align-items: center; gap: 2rem; margin-top: 1rem; padding: .9rem 1.2rem; border-radius: 8px; color: #0a154e; background: var(--acid); font-size: .75rem; font-weight: 700; }.share-site-link span { font-size: 1rem; }
+.share-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.share-card-grid article, .share-topic { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 16px; background: rgba(19, 38, 110, .58); }
+.share-card-grid h3, .share-topic h3 { margin: 0 0 .65rem; font-size: 1.15rem; }
+.share-card-grid p, .share-topic p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.65; }
+.share-topic p + p { margin-top: .65rem; }
+.share-topic { margin-top: 1rem; border-left: 3px solid var(--acid); }
+.share-subheading { margin: 1.75rem 0 .8rem; }
+.classification-wrap + .share-card-grid { margin-top: 1rem; }
+@media (max-width: 700px) { .share-card-grid { grid-template-columns: 1fr; } }
 .advice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }.advice-grid article { padding: 2rem; border: 1px solid var(--line); border-radius: 16px; background: rgba(19, 38, 110, .58); }.advice-grid span { color: var(--acid); font: 600 .64rem/1 ui-monospace, monospace; }.advice-grid h3 { margin: 2.4rem 0 .8rem; font-size: 1.35rem; }.advice-grid p { color: var(--muted); font-size: .84rem; line-height: 1.8; }
 .advice-section blockquote { margin: 5rem 0 0; text-align: center; color: #fff; font-size: clamp(2.2rem, 6vw, 5.8rem); line-height: 1.05; letter-spacing: -.06em; }
 .share-footer { position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 1rem; padding: 1.5rem clamp(1.5rem, 6vw, 6rem); border-top: 1px solid var(--line); color: #7287c5; font: 600 .62rem/1 ui-monospace, monospace; letter-spacing: .1em; }

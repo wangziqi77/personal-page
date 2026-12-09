@@ -1,42 +1,61 @@
 import { useEffect, useState } from 'react'
 import { useLang } from '../hooks/useLang.jsx'
 
+const navIds = ['industry-map', 'ai-pm-skills', 'my-experience', 'career-path', 'playbook', 'resources']
+const projectUrls = {
+  '01': 'https://wangziqi77.github.io/personal-page/#/projects/meituan-tcm',
+  '03': 'https://wangziqi77.github.io/personal-page/#/projects/search-rt',
+}
+const resources = [
+  ['Hello-Agents', 'https://github.com/datawhalechina/hello-agents'],
+  ['How-Agentic', 'https://github.com/datawhalechina/how-agentic'],
+]
+
 const copy = {
   zh: {
-    meta: 'AI CAREER FIELD NOTES · 2026',
+    meta: 'IMBA CAREER SHARING · 2026',
     title: ['从一门课开始，', '走进 AI 产品'],
     lead: '一条非 CS 背景的 AI PM 探索路径：看懂行业、找到切口，再把应用做深。',
     heroTags: ['3 段 AI 实习', '3 类产品层级', '1 条持续进化的路径'],
-    nav: ['起点', '行业地图', '我的经历', '职业路径', '行动建议'],
-    origin: {
-      eyebrow: '01 · THE STARTING POINT', title: '为什么大二就选择 AI？',
-      body: '两年前，AI 还没有今天这样普及，但新应用已经不断出现。对新事物的好奇，让我把职业方向提前押在 AI 上。',
-      reasons: [
-        ['进入行业', '为第一段 AI 实习补齐技术认知'],
-        ['证明能力', '用一个真实项目替代“我对 AI 感兴趣”'],
-        ['准备深造', '为未来申请 AI 相关硕士打下课程基础'],
-      ],
-      note: '当时的选择不需要完美，只需要让我开始积累。',
-    },
+    nav: ['行业地图', '核心能力', '我的经历', '职业路径', '实习切入', '入门资源'],
     industry: {
-      eyebrow: '02 · INDUSTRY INSIGHTS', title: 'AI PM 不是一种岗位，而是一张坐标系',
-      intro: '判断一个岗位，至少要同时看三个维度：产品位于哪一层、服务谁、扎进哪个行业。',
-      headers: ['产品层级', '核心问题', '典型工作', '适合的切入方式'],
+      eyebrow: '01 · INDUSTRY INSIGHTS', title: 'AI 产品形态与岗位分层',
+      forms: [
+        ['AI 增强型', '给已有产品加上客服聊天机器人、摘要、Copilot 或流程自动化。转型机会通常更多，传统 PM 的业务和产品经验容易迁移。'],
+        ['AI Native', '核心体验由模型支撑，例如 ChatGPT、Claude 和 Cursor。更考验对模型能力和局限的理解，也更接近以模型为核心的产品创新。'],
+      ],
+      layers: 'AI PM 分层',
+      headers: ['产品层级', '核心职责', '典型工作', '能力侧重'],
       rows: [
-        ['应用层', '如何把 AI 变成用户真正使用的产品', '需求、交互、Prompt、Agent、评测、商业化', '最适合新人；传统产品能力可迁移'],
-        ['平台层', '如何让团队更高效地开发和迭代 AI', '模型接入、Prompt 平台、Agent 工作流、评测、MLOps', '需要更强的技术理解和开发者视角'],
-        ['基础设施层', '如何让模型更快、更稳、更低成本地运行', 'GPU 调度、训练、推理优化、部署', '技术门槛最高，偏系统与工程'],
+        ['应用层', '负责用户直接接触的 AI 体验', 'AI 助手、Copilot、自动化工作流', '产品判断、用户体验设计'],
+        ['平台层', '让团队更高效地构建和迭代 AI 产品', '模型平台、评测系统、开发者工具、可观测性', '技术理解、开发者体验'],
+        ['基础设施层', '让模型和底层系统稳定、高效地运行', '向量数据库、GPU 调度、模型服务、推理降本', '系统与工程深度'],
       ],
       axes: [
-        ['关系', 'AI 增强型 / AI Native', '拿掉 AI 后，产品是否还成立？'],
         ['用户', 'ToC / ToB / 内部平台', '最终服务的是消费者、企业还是研发团队？'],
         ['行业', '医疗 / 法律 / 搜广推…', 'AI 进入了哪条真实业务链路？'],
       ],
       vertical: '通用模型越来越易得，真正稀缺的是把 AI 放进医疗、法律、金融、教育或搜广推的具体流程。',
+      difference: [
+        'AI PM 与传统 PM 有什么不同？',
+        '传统软件多数按确定规则运行，生成式 AI 的同一输入可能产生不同输出。PM 要定义可接受的错误、识别会破坏信任的失败、设置兜底，并评估数据质量对体验的影响。',
+        '上线后持续评测、校准和治理。更换模型或更新关键数据后，用代表性用例重新验证。',
+      ],
+    },
+    skills: {
+      eyebrow: '02 · CORE SKILLS', title: 'AI PM 的四项核心能力',
+      cards: [
+        ['技术决策', '先判断是否需要 AI。推荐、广告排序、内容分发和流失预测依赖历史数据中的模式或规模化个性化。规则明确、数据不足、可解释性要求高或只需快速验证 MVP 时，先考虑规则方案。根据任务选择传统机器学习、深度学习或生成式 AI，并权衡成本、延迟、幻觉和可解释性。'],
+        ['AI 产品方案设计', '设计对话和任务链路。固定步骤用工作流，需动态选择步骤或工具时考虑 Agent。把 Prompt、异常处理和人工接管写进 PRD，并用原型验证。'],
+        ['评测与实验', '用高质量的代表性评测集（Golden Dataset）做离线验证，上线后通过 A/B 实验观察任务完成率和用户满意度，结合失败案例定位问题。'],
+        ['风险管控', '识别幻觉和内容安全风险，设置输出约束、拒答和人工升级机制，明确哪些场景需要人工审核。'],
+      ],
+      iteration: ['如何迭代大模型方案', '先优化 Prompt 和上下文。缺少企业知识时，用 RAG 检索相关资料。若评测仍暴露稳定、可训练的行为缺口，再考虑微调。'],
     },
     experience: {
       eyebrow: '03 · MY EXPERIENCE', title: '三段经历，三个观察窗口',
-      intro: '它们不是重复的“AI 实习”，而是分别让我看到应用、AI Native 与平台的不同产品逻辑。',
+      intro: '从医疗应用、谈判 Agent 到搜索评测平台，我遇到的核心问题分别是服务衔接、人机分工和持续迭代。',
+      projectLinks: { '01': '查看美团医疗项目', '03': '查看 TikTok Search RT 项目' },
       items: [
         { no: '01', org: '美团医药健康', type: '应用层 × ToC × 医疗', title: '把 AI 放进真实服务闭环', desc: 'AI 的价值不止是回答健康问题，而是连接咨询、购药、问诊、预约和履约。', insight: '启示：单点功能的上限有限；行业流程、数据和服务闭环才构成壁垒。', tone: 'mint' },
         { no: '02', org: 'Lalamove', type: '应用层 × AI Native × Agent', title: '设计人和 AI 的协作方式', desc: '谈判 Agent 需要理解上下文、制定策略、推进任务，并明确什么时候由人接管。', insight: '启示：核心从“调用模型”变成任务设计、决策边界和信任机制。', tone: 'violet' },
@@ -64,51 +83,57 @@ const copy = {
       ],
       cta: '查看我的 Personal Website',
     },
-    advice: {
-      eyebrow: '06 · NOTE TO MY YOUNGER SELF', title: '如果回到大二，我会先做两件事',
-      cards: [
-        ['能力上', '尽早补齐硬课', '如果计划申请更 hard-core 的 AI 项目，尽早修 Machine Learning、Data Structures、C / Java、Linear Algebra 等课程。'],
-        ['心态上', '别用别人的时间表惩罚自己', '经历不多并不可怕。把一段经历做深、吃透，并形成自己的判断，同样可以获得很多机会。该享受生活的时候，就去享受生活。'],
-      ],
-      quote: '所有问题，最后都能 figure out。',
+    resources: {
+      eyebrow: '06 · LEARNING RESOURCES', title: 'AI PM 入门资源',
+      descriptions: ['从零理解智能体原理和常见架构，动手搭建第一个 Agent。', 'Datawhale 的后续开源教程，从上下文、工具和记忆入手，理解 Agent 的系统设计。'],
+      cta: '在 GitHub 上阅读',
     },
     footer: 'AI Career Sharing · Kira Wang',
   },
   en: {
-    meta: 'AI CAREER FIELD NOTES · 2026',
+    meta: 'IMBA CAREER SHARING · 2026',
     title: ['One course led me', 'into AI product'],
     lead: 'A non-CS path into AI product management: map the industry, find an entry point, then build depth.',
     heroTags: ['3 AI internships', '3 product layers', '1 evolving path'],
-    nav: ['Origin', 'Industry Map', 'Experience', 'Career Path', 'Playbook'],
-    origin: {
-      eyebrow: '01 · THE STARTING POINT', title: 'Why did I choose AI in my second year?',
-      body: 'Two years ago, AI was far less widespread, but new applications were already emerging. Curiosity pushed me to commit early and start accumulating evidence.',
-      reasons: [
-        ['Enter the field', 'Build enough technical literacy for my first AI internship'],
-        ['Prove capability', 'Replace “I like AI” with a working project'],
-        ['Prepare for graduate study', 'Build an academic foundation for an AI-related master’s'],
-      ],
-      note: 'The choice did not have to be perfect. It only had to get me moving.',
-    },
+    nav: ['Industry Map', 'Core Skills', 'Experience', 'Career Path', 'Playbook', 'Resources'],
     industry: {
-      eyebrow: '02 · INDUSTRY INSIGHTS', title: 'AI PM is a coordinate system, not one job',
-      intro: 'Read every role through at least three lenses: product layer, target user, and vertical domain.',
-      headers: ['Product layer', 'Core question', 'Typical work', 'Entry profile'],
+      eyebrow: '01 · INDUSTRY INSIGHTS', title: 'AI product types and PM roles',
+      forms: [
+        ['AI-enhanced', 'Add features such as support chatbots, summaries, copilots, or automated workflows to an existing product. These roles tend to offer more entry points for PMs bringing domain and product experience.'],
+        ['AI-native', 'The model powers the core experience, as in ChatGPT, Claude, and Cursor. These roles call for a deeper grasp of what models can do and where they fail, and give PMs more scope to design new experiences around them.'],
+      ],
+      layers: 'The three layers of AI product management',
+      headers: ['Product layer', 'Core responsibility', 'Typical work', 'Skills that matter'],
       rows: [
-        ['Application', 'How do we turn AI into a product people use?', 'Needs, interaction, prompts, agents, evaluation, monetization', 'Most accessible; classic PM skills transfer well'],
-        ['Platform', 'How do teams build and improve AI more efficiently?', 'Model access, prompt platforms, agent workflows, evaluation, MLOps', 'Requires technical depth and a developer mindset'],
-        ['Infrastructure', 'How do models run faster, safer, and cheaper?', 'GPU scheduling, training, inference optimization, deployment', 'Highest technical bar; systems and engineering heavy'],
+        ['Application', 'Own the AI experience users interact with', 'AI assistants, copilots, automated workflows', 'Product judgment and UX design'],
+        ['Platform', 'Help teams build and improve AI products efficiently', 'Model platforms, evaluation, developer tools, observability', 'Technical fluency and developer experience'],
+        ['Infrastructure', 'Keep models and underlying systems fast, reliable, and cost-effective', 'Vector databases, GPU scheduling, model serving, inference optimization', 'Systems and engineering depth'],
       ],
       axes: [
-        ['Relationship', 'AI-enhanced / AI-native', 'Would the product still exist without AI?'],
         ['User', 'B2C / B2B / Internal platform', 'Who ultimately uses the product?'],
         ['Domain', 'Healthcare / Legal / Search & Rec…', 'Which real workflow does AI enter?'],
       ],
       vertical: 'Foundation models are becoming easier to access. The scarce skill is embedding AI into real workflows in healthcare, legal, finance, education, or search and recommendation.',
+      difference: [
+        'How does AI product management differ?',
+        'Traditional software mostly runs on deterministic rules. Generative AI can produce different outputs for the same input. PMs have to decide which errors users can tolerate, which ones break trust, when to fall back, and how data quality affects the experience.',
+        'Keep evaluating and calibrating after launch. Revalidate representative cases after model updates or changes to critical data.',
+      ],
+    },
+    skills: {
+      eyebrow: '02 · CORE SKILLS', title: 'Four skills AI PMs need',
+      cards: [
+        ['Technical judgment', 'Decide whether the problem needs AI. Recommendations, ad ranking, content distribution, and churn prediction use patterns in historical data or personalization at scale. Consider rules first when logic is clear, data is sparse, explainability matters, or the goal is a quick MVP. Choose among classical ML, deep learning, and generative AI based on the task, cost, latency, hallucination risk, and explainability.'],
+        ['Product design', 'Design conversations and task flows. Use workflows for fixed steps and consider agents when the system needs to choose steps or tools dynamically. Specify prompts, error handling, and human handoffs in the PRD, then test them in a prototype.'],
+        ['Evaluation and experimentation', 'Use a curated golden dataset for offline evaluation. Track task completion and user satisfaction in A/B tests, then inspect failed cases to find the cause.'],
+        ['Risk management', 'Identify hallucination and content safety risks. Define output constraints, refusal and escalation paths, and cases that require human review.'],
+      ],
+      iteration: ['How to iterate on an LLM solution', 'Start with prompts and context. Use retrieval-augmented generation (RAG) when the model needs access to relevant company knowledge. Consider fine-tuning if evaluations still reveal a consistent behavior gap that training can address.'],
     },
     experience: {
       eyebrow: '03 · MY EXPERIENCE', title: 'Three roles, three windows into AI product',
-      intro: 'They were not three versions of the same internship. Each exposed a different product logic: application, AI-native, and platform.',
+      intro: 'My internships brought three different challenges into focus: connecting healthcare services, dividing work between people and agents, and making AI evaluation repeatable.',
+      projectLinks: { '01': 'View the Meituan Healthcare project', '03': 'View the TikTok Search RT project' },
       items: [
         { no: '01', org: 'Meituan Healthcare', type: 'Application × B2C × Healthcare', title: 'Embed AI in a service loop', desc: 'The value is not just answering health questions, but connecting consultation, medication, appointments, and fulfillment.', insight: 'Lesson: single features hit ceilings; domain workflows, data, and delivery create defensibility.', tone: 'mint' },
         { no: '02', org: 'Lalamove', type: 'Application × AI-native × Agent', title: 'Design human–AI collaboration', desc: 'A negotiation agent must understand context, form strategies, advance the task, and know when a human should take over.', insight: 'Lesson: the core shifts from model access to task design, decision boundaries, and trust.', tone: 'violet' },
@@ -136,13 +161,10 @@ const copy = {
       ],
       cta: 'View my personal website',
     },
-    advice: {
-      eyebrow: '06 · NOTE TO MY YOUNGER SELF', title: 'If I returned to year two, I would do two things first',
-      cards: [
-        ['Skills', 'Take quantitative courses early', 'For hard-core AI programs, take Machine Learning, Data Structures, C / Java, and Linear Algebra as early as possible.'],
-        ['Mindset', 'Do not live by someone else’s timeline', 'Few experiences are not fatal. Go deep on what you have and form your own judgment. Opportunities still come—and life is worth enjoying along the way.'],
-      ],
-      quote: 'In the end, every problem can be figured out.',
+    resources: {
+      eyebrow: '06 · LEARNING RESOURCES', title: 'Getting started with AI product management',
+      descriptions: ['Learn agent fundamentals and common architectures, then build your first agent.', 'Datawhale’s open-source follow-up covers agent system design through context, tools, and memory.'],
+      cta: 'Read on GitHub',
     },
     footer: 'AI Career Sharing · Kira Wang',
   },
@@ -161,22 +183,20 @@ function SectionTitle({ section }) {
 export default function AISharing() {
   const { lang, toggle } = useLang()
   const t = copy[lang]
-  const [active, setActive] = useState('origin')
+  const [active, setActive] = useState(navIds[0])
 
   useEffect(() => {
     document.title = lang === 'zh' ? 'AI 产品职业路径分享 · Kira Wang' : 'AI Product Career Path · Kira Wang'
-    const ids = ['origin', 'industry-map', 'my-experience', 'career-path', 'playbook']
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => entry.isIntersecting && setActive(entry.target.id))
     }, { rootMargin: '-35% 0px -55%', threshold: 0 })
-    ids.forEach(id => {
+    navIds.forEach(id => {
       const el = document.getElementById(id)
       if (el) observer.observe(el)
     })
     return () => observer.disconnect()
   }, [lang])
 
-  const navIds = ['origin', 'industry-map', 'my-experience', 'career-path', 'playbook']
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
   return (
@@ -207,23 +227,15 @@ export default function AISharing() {
               {t.heroTags.map((tag, i) => <span key={tag}><b>0{i + 1}</b>{tag}</span>)}
             </div>
           </div>
-          <button className="scroll-cue" onClick={() => go('origin')}><span />SCROLL TO EXPLORE</button>
-        </section>
-
-        <section id="origin" className="share-section origin-section">
-          <SectionTitle section={t.origin} />
-          <div className="origin-grid">
-            <div className="origin-statement"><span>“</span><p>{t.origin.body}</p><small>{t.origin.note}</small></div>
-            <div className="reason-list">
-              {t.origin.reasons.map(([title, desc], i) => (
-                <article key={title}><b>0{i + 1}</b><div><h3>{title}</h3><p>{desc}</p></div></article>
-              ))}
-            </div>
-          </div>
+          <button className="scroll-cue" onClick={() => go(navIds[0])}><span />{lang === 'zh' ? '向下浏览' : 'SCROLL TO EXPLORE'}</button>
         </section>
 
         <section id="industry-map" className="share-section industry-section">
           <SectionTitle section={t.industry} />
+          <div className="share-card-grid">
+            {t.industry.forms.map(([title, desc]) => <article key={title}><h3>{title}</h3><p>{desc}</p></article>)}
+          </div>
+          <h3 className="share-subheading">{t.industry.layers}</h3>
           <div className="classification-wrap">
             <div className="classification-table" role="table" aria-label={lang === 'zh' ? 'AI 产品经理分类' : 'AI PM classification'}>
               <div className="classification-row header" role="row">
@@ -236,12 +248,25 @@ export default function AISharing() {
               ))}
             </div>
           </div>
-          <div className="axis-grid">
-            {t.industry.axes.map(([label, value, question], i) => (
-              <article key={label}><span>AXIS 0{i + 1}</span><h3>{label}</h3><strong>{value}</strong><p>{question}</p></article>
+          <div className="share-card-grid">
+            {t.industry.axes.map(([label, value, question]) => (
+              <article key={label}><h3>{label} · {value}</h3><p>{question}</p></article>
             ))}
           </div>
           <div className="vertical-callout"><b>VERTICAL + AI</b><p>{t.industry.vertical}</p><div><span>HEALTHCARE</span><span>LEGAL</span><span>FINANCE</span><span>SEARCH & REC</span></div></div>
+          <article className="share-topic">
+            <h3>{t.industry.difference[0]}</h3>
+            <p>{t.industry.difference[1]}</p>
+            <p>{t.industry.difference[2]}</p>
+          </article>
+        </section>
+
+        <section id="ai-pm-skills" className="share-section">
+          <SectionTitle section={t.skills} />
+          <div className="share-card-grid">
+            {t.skills.cards.map(([title, desc]) => <article key={title}><h3>{title}</h3><p>{desc}</p></article>)}
+          </div>
+          <article className="share-topic"><h3>{t.skills.iteration[0]}</h3><p>{t.skills.iteration[1]}</p></article>
         </section>
 
         <section id="my-experience" className="share-section experience-section">
@@ -252,7 +277,10 @@ export default function AISharing() {
                 <div className="experience-top"><span>{item.no}</span><small>{item.type}</small></div>
                 <h3>{item.org}</h3><h4>{item.title}</h4><p>{item.desc}</p>
                 {i === 2 && <div className="tt-split"><span><b>{t.experience.ttSplit[0]}</b>{t.experience.ttSplit[1]}</span><i>+</i><span><b>{t.experience.ttPlatform[0]}</b>{t.experience.ttPlatform[1]}</span></div>}
-                <footer>{item.insight}</footer>
+                <footer>
+                  {item.insight}
+                  {projectUrls[item.no] && <div><a className="share-site-link" href={projectUrls[item.no]} target="_blank" rel="noreferrer">{t.experience.projectLinks[item.no]}</a></div>}
+                </footer>
               </article>
             ))}
           </div>
@@ -280,12 +308,17 @@ export default function AISharing() {
           <a className="share-site-link" href="https://wangziqi77.github.io/personal-page/" target="_blank" rel="noreferrer">{t.playbook.cta}<span>↗</span></a>
         </section>
 
-        <section className="share-section advice-section">
-          <SectionTitle section={t.advice} />
-          <div className="advice-grid">
-            {t.advice.cards.map(([label, title, desc], i) => <article key={label}><span>0{i + 1} / {label}</span><h3>{title}</h3><p>{desc}</p></article>)}
+        <section id="resources" className="share-section">
+          <SectionTitle section={t.resources} />
+          <div className="share-card-grid">
+            {resources.map(([name, url], index) => (
+              <article key={url}>
+                <h3>{name}</h3>
+                <p>{t.resources.descriptions[index]}</p>
+                <a className="share-site-link" href={url} target="_blank" rel="noreferrer" aria-label={`${t.resources.cta} · ${name}`}>{t.resources.cta}</a>
+              </article>
+            ))}
           </div>
-          <blockquote>{t.advice.quote}</blockquote>
         </section>
       </main>
       <footer className="share-footer"><span>{t.footer}</span><span>APPLICATION → VERTICAL → NATIVE → PLATFORM</span></footer>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLang } from '../hooks/useLang.jsx'
 
-const navIds = ['industry-map', 'ai-pm-skills', 'my-experience', 'career-path', 'playbook', 'resources']
+const navIds = ['industry-map', 'ai-pm-skills', 'my-experience', 'career-path', 'playbook']
 const projectUrls = {
   '01': 'https://wangziqi77.github.io/personal-page/#/projects/meituan-tcm',
   '03': 'https://wangziqi77.github.io/personal-page/#/projects/search-rt',
@@ -14,16 +14,12 @@ const resources = [
 const copy = {
   zh: {
     meta: 'IMBA CAREER SHARING · 2026',
-    title: ['从一门课开始，', '走进 AI 产品'],
-    lead: '一条非 CS 背景的 AI PM 探索路径：看懂行业、找到切口，再把应用做深。',
+    title: ['从三段实习', '认识 AI 产品'],
+    lead: '我会从美团、Lalamove 和 TikTok 的实习讲起，聊聊 AI 产品经理在做什么，以及这样的岗位可以怎么入门。',
     heroTags: ['3 段 AI 实习', '3 类产品层级', '1 条持续进化的路径'],
-    nav: ['行业地图', '核心能力', '我的经历', '职业路径', '实习切入', '入门资源'],
+    nav: ['行业地图', '核心能力', '我的经历', '职业路径', '实习切入'],
     industry: {
       eyebrow: '01 · INDUSTRY INSIGHTS', title: 'AI 产品形态与岗位分层',
-      forms: [
-        ['AI 增强型', '给已有产品加上客服聊天机器人、摘要、Copilot 或流程自动化。转型机会通常更多，传统 PM 的业务和产品经验容易迁移。'],
-        ['AI Native', '核心体验由模型支撑，例如 ChatGPT、Claude 和 Cursor。更考验对模型能力和局限的理解，也更接近以模型为核心的产品创新。'],
-      ],
       layers: 'AI PM 分层',
       headers: ['产品层级', '核心职责', '典型工作', '能力侧重'],
       rows: [
@@ -32,14 +28,15 @@ const copy = {
         ['基础设施层', '让模型和底层系统稳定、高效地运行', '向量数据库、GPU 调度、模型服务、推理降本', '系统与工程深度'],
       ],
       axes: [
+        ['AI 与产品的关系', 'AI 增强型 / AI Native', 'AI 增强型产品在现有体验上加入客服机器人、摘要、Copilot 或流程自动化，传统 PM 的经验更容易迁移。ChatGPT、Claude 和 Cursor 的核心体验依赖模型，这类 AI Native 产品更考验 PM 对模型能力和局限的理解。'],
         ['用户', 'ToC / ToB / 内部平台', '最终服务的是消费者、企业还是研发团队？'],
         ['行业', '医疗 / 法律 / 搜广推…', 'AI 进入了哪条真实业务链路？'],
       ],
       vertical: '通用模型越来越易得，真正稀缺的是把 AI 放进医疗、法律、金融、教育或搜广推的具体流程。',
       difference: [
         'AI PM 与传统 PM 有什么不同？',
-        '传统软件多数按确定规则运行，生成式 AI 的同一输入可能产生不同输出。PM 要定义可接受的错误、识别会破坏信任的失败、设置兜底，并评估数据质量对体验的影响。',
-        '上线后持续评测、校准和治理。更换模型或更新关键数据后，用代表性用例重新验证。',
+        '传统软件通常按预先写好的规则运行。在条件相同的情况下，用户重复提交同一请求，通常会得到相同的结果。生成式 AI 则可能给出不同答案，答案的质量也会波动。AI PM 需要判断哪些错误用户可以接受、哪些错误会损害用户信任，以及什么时候应该提示用户核实结果或转交人工处理。',
+        '产品上线后，AI PM 需要和团队一起跟踪真实的失败案例，判断问题出在模型、输入数据，还是产品流程，再决定如何调整。团队更换模型或更新关键数据后，也要用有代表性的用例重新测试，确认原本表现良好的场景没有退步。',
       ],
     },
     skills: {
@@ -82,26 +79,21 @@ const copy = {
         ['03', '多渠道获取机会', '官网是基础，也关注微信 JD 群和小红书交接帖；关键是持续投递和快速迭代材料。'],
       ],
       cta: '查看我的 Personal Website',
-    },
-    resources: {
-      eyebrow: '06 · LEARNING RESOURCES', title: 'AI PM 入门资源',
+      openSourceTitle: '从 GitHub 开源项目做起',
+      openSourceIntro: '如果你还没有 AI 项目，可以先跟着教程把一个 Agent 跑起来，再用它解决一个自己熟悉的问题。把你做过的取舍、评测方法和失败案例整理成项目记录，面试时就有具体的经验可以讲。',
       descriptions: ['从零理解智能体原理和常见架构，动手搭建第一个 Agent。', 'Datawhale 的后续开源教程，从上下文、工具和记忆入手，理解 Agent 的系统设计。'],
-      cta: '在 GitHub 上阅读',
+      githubCta: '在 GitHub 上阅读',
     },
     footer: 'AI Career Sharing · Kira Wang',
   },
   en: {
     meta: 'IMBA CAREER SHARING · 2026',
-    title: ['One course led me', 'into AI product'],
-    lead: 'A non-CS path into AI product management: map the industry, find an entry point, then build depth.',
+    title: ['Exploring AI Products', 'Through Three Internships'],
+    lead: 'I’ll share what I learned at Meituan, Lalamove, and TikTok about what AI product managers do and how to get started in the field.',
     heroTags: ['3 AI internships', '3 product layers', '1 evolving path'],
-    nav: ['Industry Map', 'Core Skills', 'Experience', 'Career Path', 'Playbook', 'Resources'],
+    nav: ['Industry Map', 'Core Skills', 'Experience', 'Career Path', 'Playbook'],
     industry: {
       eyebrow: '01 · INDUSTRY INSIGHTS', title: 'AI product types and PM roles',
-      forms: [
-        ['AI-enhanced', 'Add features such as support chatbots, summaries, copilots, or automated workflows to an existing product. These roles tend to offer more entry points for PMs bringing domain and product experience.'],
-        ['AI-native', 'The model powers the core experience, as in ChatGPT, Claude, and Cursor. These roles call for a deeper grasp of what models can do and where they fail, and give PMs more scope to design new experiences around them.'],
-      ],
       layers: 'The three layers of AI product management',
       headers: ['Product layer', 'Core responsibility', 'Typical work', 'Skills that matter'],
       rows: [
@@ -110,14 +102,15 @@ const copy = {
         ['Infrastructure', 'Keep models and underlying systems fast, reliable, and cost-effective', 'Vector databases, GPU scheduling, model serving, inference optimization', 'Systems and engineering depth'],
       ],
       axes: [
+        ['Role of AI', 'AI-enhanced / AI-native', 'AI-enhanced products add features such as support chatbots, summaries, copilots, or workflow automation to an existing experience. PMs can build on their existing product experience. In AI-native products such as ChatGPT, Claude, and Cursor, the model powers the core experience, so PMs need a deeper understanding of what models can do and where they fail.'],
         ['User', 'B2C / B2B / Internal platform', 'Who ultimately uses the product?'],
         ['Domain', 'Healthcare / Legal / Search & Rec…', 'Which real workflow does AI enter?'],
       ],
       vertical: 'Foundation models are becoming easier to access. The scarce skill is embedding AI into real workflows in healthcare, legal, finance, education, or search and recommendation.',
       difference: [
         'How does AI product management differ?',
-        'Traditional software mostly runs on deterministic rules. Generative AI can produce different outputs for the same input. PMs have to decide which errors users can tolerate, which ones break trust, when to fall back, and how data quality affects the experience.',
-        'Keep evaluating and calibrating after launch. Revalidate representative cases after model updates or changes to critical data.',
+        'Traditional software generally follows predefined rules, so repeating the same request under the same conditions usually gives the same result. A generative AI product can give different answers, and their quality can vary. The AI PM needs to decide which errors users can tolerate, which ones could undermine trust, and when the product should ask users to verify an answer or hand the task over to a person.',
+        'After launch, the AI PM works with the team to review real failures and determine whether they come from the model, the input data, or the product flow. When the team changes the model or updates key data, it reruns representative test cases to check that scenarios that worked before still work.',
       ],
     },
     skills: {
@@ -160,11 +153,10 @@ const copy = {
         ['03', 'Use multiple channels', 'Start with career sites, then monitor WeChat JD groups and handover posts on Xiaohongshu. Keep applying and iterating your materials.'],
       ],
       cta: 'View my personal website',
-    },
-    resources: {
-      eyebrow: '06 · LEARNING RESOURCES', title: 'Getting started with AI product management',
+      openSourceTitle: 'Start with an open-source project on GitHub',
+      openSourceIntro: 'If you’re looking for a first AI project, follow a tutorial to get an agent running, then adapt it to a problem you know well. Document the decisions you made, how you tested it, and where it failed so you have concrete examples to discuss in interviews.',
       descriptions: ['Learn agent fundamentals and common architectures, then build your first agent.', 'Datawhale’s open-source follow-up covers agent system design through context, tools, and memory.'],
-      cta: 'Read on GitHub',
+      githubCta: 'Read on GitHub',
     },
     footer: 'AI Career Sharing · Kira Wang',
   },
@@ -232,9 +224,6 @@ export default function AISharing() {
 
         <section id="industry-map" className="share-section industry-section">
           <SectionTitle section={t.industry} />
-          <div className="share-card-grid">
-            {t.industry.forms.map(([title, desc]) => <article key={title}><h3>{title}</h3><p>{desc}</p></article>)}
-          </div>
           <h3 className="share-subheading">{t.industry.layers}</h3>
           <div className="classification-wrap">
             <div className="classification-table" role="table" aria-label={lang === 'zh' ? 'AI 产品经理分类' : 'AI PM classification'}>
@@ -248,9 +237,9 @@ export default function AISharing() {
               ))}
             </div>
           </div>
-          <div className="share-card-grid">
-            {t.industry.axes.map(([label, value, question]) => (
-              <article key={label}><h3>{label} · {value}</h3><p>{question}</p></article>
+          <div className="axis-grid">
+            {t.industry.axes.map(([label, value, description], index) => (
+              <article key={label}><span>AXIS 0{index + 1}</span><h3>{label}</h3><strong>{value}</strong><p>{description}</p></article>
             ))}
           </div>
           <div className="vertical-callout"><b>VERTICAL + AI</b><p>{t.industry.vertical}</p><div><span>HEALTHCARE</span><span>LEGAL</span><span>FINANCE</span><span>SEARCH & REC</span></div></div>
@@ -306,16 +295,16 @@ export default function AISharing() {
             {t.playbook.steps.map(([no, title, desc]) => <article key={no}><span>{no}</span><h3>{title}</h3><p>{desc}</p></article>)}
           </div>
           <a className="share-site-link" href="https://wangziqi77.github.io/personal-page/" target="_blank" rel="noreferrer">{t.playbook.cta}<span>↗</span></a>
-        </section>
-
-        <section id="resources" className="share-section">
-          <SectionTitle section={t.resources} />
+          <article className="share-topic">
+            <h3>{t.playbook.openSourceTitle}</h3>
+            <p>{t.playbook.openSourceIntro}</p>
+          </article>
           <div className="share-card-grid">
             {resources.map(([name, url], index) => (
               <article key={url}>
                 <h3>{name}</h3>
-                <p>{t.resources.descriptions[index]}</p>
-                <a className="share-site-link" href={url} target="_blank" rel="noreferrer" aria-label={`${t.resources.cta} · ${name}`}>{t.resources.cta}</a>
+                <p>{t.playbook.descriptions[index]}</p>
+                <a className="share-site-link" href={url} target="_blank" rel="noreferrer" aria-label={`${t.playbook.githubCta} · ${name}`}>{t.playbook.githubCta}</a>
               </article>
             ))}
           </div>
